@@ -163,6 +163,10 @@ a {
   gap: 8px;
 }
 
+.mobile-dock {
+  display: none;
+}
+
 .icon-button,
 .settings-button {
   min-height: 38px;
@@ -1852,6 +1856,10 @@ footer a {
 }
 
 @media (max-width: 760px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+
   .section-shell {
     width: min(100% - 28px, 1180px);
   }
@@ -1859,6 +1867,51 @@ footer a {
   .topbar {
     height: 64px;
     padding: 0 14px;
+  }
+
+  .mobile-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: rgba(255, 253, 247, 0.94);
+    box-shadow: 0 -8px 24px rgba(24, 40, 37, 0.08);
+    backdrop-filter: blur(16px);
+  }
+
+  .mobile-dock a {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: 10px;
+  }
+
+  .mobile-dock a:active {
+    background: var(--green-pale);
+  }
+
+  .mobile-dock span {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--green-deep);
+    font: 700 11px/1 var(--serif);
+  }
+
+  .mobile-dock small {
+    color: var(--ink-soft);
+    font-size: 8px;
+    font-weight: 700;
   }
 
   .brand small,
@@ -1932,7 +1985,8 @@ footer a {
   .rule-grid,
   .knowledge-grid,
   .timeline,
-  .flashcard-layout {
+  .flashcard-layout,
+  .today-layout {
     grid-template-columns: 1fr;
   }
 
@@ -2080,6 +2134,7 @@ footer a {
   .flashcard-section,
   .mistakes-section,
   footer,
+  .mobile-dock,
   .formula-toolbar {
     display: none !important;
   }
@@ -2150,6 +2205,14 @@ footer a {
     <button class="primary small" id="saveSettings" type="button">保存设置</button>
     <p class="settings-note">默认按 2026-12-23 期末考试倒排。计划任务顺序不变，日期会随考试日期整体平移。</p>
   </aside>
+
+  <nav class="mobile-dock" aria-label="手机快捷导航">
+    <a href="#today"><span>今</span><small>今日</small></a>
+    <a href="#plan"><span>计</span><small>计划</small></a>
+    <a href="#practice"><span>练</span><small>刷题</small></a>
+    <a href="#formulas"><span>查</span><small>速查</small></a>
+    <a href="#mistakes"><span>错</span><small>错题</small></a>
+  </nav>
 
   <main id="top">
     <section class="hero section-shell">
