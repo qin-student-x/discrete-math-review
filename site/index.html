@@ -1,0 +1,3586 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="离散数学 14 天期末冲刺：每日计划、知识地图、刷题、闪卡与错题本。">
+  <title>离散数学 · 期末冲刺</title>
+  <style>
+:root {
+  --paper: #f3f0e7;
+  --paper-deep: #e9e4d7;
+  --ink: #182825;
+  --ink-soft: #52615c;
+  --green: #2f6b55;
+  --green-deep: #194938;
+  --green-pale: #dce9df;
+  --orange: #d76d4b;
+  --orange-pale: #f3ded4;
+  --yellow: #f0c85e;
+  --white: #fffdf7;
+  --line: rgba(24, 40, 37, 0.14);
+  --shadow: 0 18px 50px rgba(24, 40, 37, 0.1);
+  --radius: 22px;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --sans: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.paper-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  z-index: 20;
+  background-image:
+    radial-gradient(rgba(24, 40, 37, 0.13) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(255, 255, 255, 0.7) 0.7px, transparent 0.7px);
+  background-position: 0 0, 4px 5px;
+  background-size: 7px 7px, 9px 9px;
+  mix-blend-mode: multiply;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 72px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 0 clamp(20px, 4vw, 60px);
+  background: rgba(243, 240, 231, 0.9);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 20px/1 var(--serif);
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.brand small {
+  margin-top: 1px;
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.3vw, 32px);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.main-nav a {
+  position: relative;
+  padding: 7px 0;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 2px;
+  height: 2px;
+  background: var(--orange);
+  transition: right 180ms ease;
+}
+
+.main-nav a:hover::after {
+  right: 0;
+}
+
+.top-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.icon-button,
+.settings-button {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon-button {
+  width: 38px;
+}
+
+.settings-button {
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settings-button:hover,
+.icon-button:hover {
+  background: var(--white);
+}
+
+.settings-panel {
+  position: fixed;
+  top: 82px;
+  right: clamp(18px, 4vw, 60px);
+  z-index: 40;
+  width: min(380px, calc(100vw - 36px));
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.settings-panel h2 {
+  margin: 4px 0 18px;
+  font: 700 22px/1.3 var(--serif);
+}
+
+.settings-panel label {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settings-panel input,
+.settings-panel select,
+.mistake-form select,
+.mistake-form textarea,
+.formula-toolbar input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.settings-panel input:focus,
+.settings-panel select:focus,
+.mistake-form select:focus,
+.mistake-form textarea:focus,
+.formula-toolbar input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(47, 107, 85, 0.12);
+}
+
+.settings-note {
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.section-shell {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.hero {
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.8fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 16px 0 22px;
+  max-width: 680px;
+  font: 700 clamp(45px, 6.2vw, 78px)/1.12 var(--serif);
+  letter-spacing: -0.05em;
+}
+
+.hero h1 em {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.hero-lead {
+  max-width: 620px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.hero-lead strong {
+  color: var(--ink);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 30px;
+}
+
+.primary,
+.secondary,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.primary {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  background: var(--green-deep);
+}
+
+.primary.small {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 12px;
+}
+
+.secondary {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.secondary:hover {
+  background: var(--white);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.text-link,
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.text-link span {
+  margin-left: 8px;
+  transition: transform 160ms ease;
+}
+
+.text-link:hover span {
+  transform: translateX(5px);
+}
+
+.text-button {
+  padding: 7px 0;
+}
+
+.text-button:hover {
+  color: var(--orange);
+}
+
+.exam-strip {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: clamp(22px, 5vw, 56px);
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.exam-strip span,
+.exam-strip strong {
+  display: block;
+}
+
+.exam-strip span {
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.exam-strip strong {
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.hero-board {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 18px 22px 0 rgba(47, 107, 85, 0.14), var(--shadow);
+}
+
+.hero-board::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  right: -110px;
+  top: -90px;
+  border: 38px solid rgba(240, 200, 94, 0.08);
+}
+
+.board-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.63);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.live-dot::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 4px rgba(240, 200, 94, 0.12);
+}
+
+.progress-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 22px;
+  padding: 30px 0;
+}
+
+.progress-ring {
+  --progress: 0;
+  width: 146px;
+  height: 146px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--yellow) calc(var(--progress) * 1%), rgba(255, 255, 255, 0.1) 0);
+}
+
+.progress-ring::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.progress-ring div {
+  z-index: 1;
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.progress-ring strong,
+.progress-ring span {
+  display: block;
+}
+
+.progress-ring strong {
+  font: 700 30px/1 var(--serif);
+}
+
+.progress-ring span {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 9px;
+}
+
+.board-stats {
+  display: grid;
+  gap: 14px;
+}
+
+.board-stats div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.board-stats strong {
+  font: 700 24px/1 var(--serif);
+}
+
+.board-stats span {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 10px;
+}
+
+.next-focus {
+  position: relative;
+  padding: 22px;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.next-focus .eyebrow {
+  color: var(--yellow);
+}
+
+.next-focus h2 {
+  margin: 8px 0 6px;
+  font: 700 23px/1.35 var(--serif);
+}
+
+.next-focus p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.focus-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.focus-meta span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 9px;
+}
+
+.board-tip {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.board-tip span {
+  flex: 0 0 auto;
+  height: fit-content;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.section-heading.compact {
+  align-items: center;
+}
+
+.section-heading h2 {
+  margin: 5px 0 0;
+  font: 700 clamp(30px, 4vw, 45px)/1.25 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.section-heading > p {
+  max-width: 480px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: right;
+}
+
+.strategy-band {
+  padding: 54px;
+  border-radius: 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.rule-card {
+  min-height: 210px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+}
+
+.rule-card.strong {
+  background: var(--green);
+  color: var(--white);
+  border-color: transparent;
+}
+
+.rule-card > span {
+  display: block;
+  color: var(--orange);
+  font: 700 33px/1 var(--serif);
+}
+
+.rule-card.strong > span {
+  color: var(--yellow);
+}
+
+.rule-card h3 {
+  margin: 16px 0 8px;
+  font: 700 20px/1.3 var(--serif);
+}
+
+.rule-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.rule-card.strong p {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.today-section,
+.plan-section,
+.knowledge-section,
+.formulas-section,
+.mistakes-section {
+  padding-top: 120px;
+}
+
+.quick-timer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.quick-timer button {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quick-timer button:hover {
+  background: var(--white);
+}
+
+.quick-timer strong {
+  min-width: 58px;
+  font: 700 18px/1 var(--serif);
+}
+
+.today-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.65fr);
+  gap: 22px;
+}
+
+.today-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.today-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+  background: var(--orange);
+  color: var(--white);
+}
+
+.today-date span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.today-date strong {
+  margin: 7px 0 2px;
+  font: 700 72px/0.95 var(--serif);
+}
+
+.today-date small {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.today-content {
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.pill.accent {
+  background: var(--green-pale);
+  border-color: transparent;
+  color: var(--green-deep);
+}
+
+.today-content h3 {
+  margin: 16px 0 8px;
+  font: 700 29px/1.3 var(--serif);
+}
+
+.today-content > p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.task-list {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0;
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.task-item input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid rgba(24, 40, 37, 0.28);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.task-item input:checked {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 4px var(--paper);
+}
+
+.task-item span {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.task-item small {
+  color: var(--ink-soft);
+  font-size: 9px;
+}
+
+.task-item:has(input:checked) span {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.today-output {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.today-output span,
+.today-output strong {
+  display: block;
+}
+
+.today-output span {
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.today-output strong {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.focus-note {
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--green-pale);
+}
+
+.focus-note ul {
+  display: grid;
+  gap: 13px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.focus-note li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--green-deep);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.focus-note li::before {
+  content: "×";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(25, 73, 56, 0.4);
+  border-radius: 50%;
+  font-size: 9px;
+}
+
+.mini-quote {
+  padding-top: 20px;
+  border-top: 1px solid rgba(25, 73, 56, 0.18);
+  color: var(--green-deep);
+  font: 600 14px/1.7 var(--serif);
+}
+
+.mini-quote span {
+  display: block;
+  margin-top: 8px;
+  font: 400 9px/1.4 var(--sans);
+  opacity: 0.65;
+}
+
+.segmented {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.segmented button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.segmented button.active {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.phase-legend {
+  display: flex;
+  gap: 24px;
+  margin: -14px 0 26px;
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.legend-dot.graph {
+  background: var(--orange);
+}
+
+.legend-dot.sprint {
+  background: var(--yellow);
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.plan-day {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--white);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.plan-day:hover {
+  transform: translateY(-2px);
+  border-color: rgba(47, 107, 85, 0.4);
+}
+
+.plan-day.is-today {
+  border-color: var(--green);
+  box-shadow: inset 4px 0 0 var(--green);
+}
+
+.plan-day[data-phase="graph"] {
+  background: #fbf5ed;
+}
+
+.plan-day[data-phase="sprint"] {
+  background: #f8f2dc;
+}
+
+.plan-date {
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+
+.plan-date strong {
+  display: block;
+  font: 700 27px/1.15 var(--serif);
+}
+
+.plan-date span,
+.plan-date small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 9px;
+}
+
+.plan-date span {
+  margin-top: 4px;
+}
+
+.plan-date small {
+  margin-top: 13px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.plan-copy h3 {
+  margin: 0 0 5px;
+  font: 700 18px/1.35 var(--serif);
+}
+
+.plan-copy p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.plan-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.plan-focus span {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 8px;
+}
+
+.plan-check {
+  align-self: start;
+}
+
+.plan-check input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.plan-check input:checked {
+  border-color: var(--green);
+  background: var(--green);
+  box-shadow: inset 0 0 0 5px var(--white);
+}
+
+.plan-day.is-done {
+  opacity: 0.64;
+}
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.topic-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.topic-card[open] {
+  border-color: rgba(47, 107, 85, 0.45);
+  box-shadow: 0 12px 34px rgba(24, 40, 37, 0.08);
+}
+
+.topic-card summary {
+  position: relative;
+  min-height: 190px;
+  padding: 24px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.topic-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.topic-card summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  top: 19px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.topic-card[open] summary::after {
+  content: "−";
+}
+
+.topic-number {
+  color: var(--orange);
+  font: 700 11px/1 var(--serif);
+}
+
+.topic-card h3 {
+  margin: 15px 0 9px;
+  font: 700 23px/1.35 var(--serif);
+}
+
+.topic-card summary > p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.topic-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 18px;
+}
+
+.topic-tags span {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--green-pale);
+  color: var(--green-deep);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.topic-detail {
+  padding: 0 24px 24px;
+}
+
+.topic-detail h4 {
+  margin: 0 0 10px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.topic-detail ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-detail li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.topic-detail li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.topic-formula {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 11px/1.65 var(--serif);
+}
+
+.practice-section {
+  width: 100%;
+  max-width: none;
+  margin-top: 120px;
+  padding: 70px max(20px, calc((100% - 1180px) / 2)) 78px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.light-heading .eyebrow {
+  color: var(--yellow);
+}
+
+.light-heading > p {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.practice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 0.65fr);
+  gap: 22px;
+}
+
+.question-card {
+  min-height: 430px;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 22px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.question-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.question-topic,
+.question-count {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.question-count {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.question-card h3 {
+  min-height: 80px;
+  margin: 22px 0 26px;
+  font: 700 clamp(21px, 2.8vw, 30px)/1.55 var(--serif);
+}
+
+.answer-list {
+  display: grid;
+  gap: 9px;
+}
+
+.answer-option {
+  display: grid;
+  grid-template-columns: 27px 1fr;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.answer-option:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+.answer-option span:first-child {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.answer-option span:last-child {
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.answer-option.selected {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.answer-option.selected span:first-child {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.answer-option.correct {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.answer-option.wrong {
+  border-color: var(--orange);
+  background: var(--orange-pale);
+}
+
+.answer-option:disabled {
+  cursor: default;
+}
+
+.answer-feedback {
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.answer-feedback strong {
+  color: var(--ink);
+}
+
+.question-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.question-actions .primary {
+  color: var(--white);
+}
+
+.drill-side {
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.drill-stat {
+  text-align: right;
+}
+
+.drill-stat strong,
+.drill-stat span {
+  display: block;
+}
+
+.drill-stat strong {
+  font: 700 24px/1 var(--serif);
+  color: var(--yellow);
+}
+
+.drill-stat span {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 9px;
+}
+
+.drill-progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.drill-progress > span {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 10px;
+}
+
+.drill-progress > strong {
+  color: var(--yellow);
+  font-size: 11px;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--yellow);
+  transition: width 220ms ease;
+}
+
+.score-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.score-board div {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.score-board strong,
+.score-board span {
+  display: block;
+}
+
+.score-board strong {
+  font: 700 24px/1 var(--serif);
+}
+
+.score-board span {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 8px;
+}
+
+.question-map {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.question-map button {
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.question-map button.current {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.question-map button.correct {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.question-map button.wrong {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--white);
+}
+
+.microcopy {
+  margin: 24px 0 0;
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.flashcard-section {
+  padding-top: 120px;
+}
+
+.flashcard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(180px, 0.5fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.flashcard {
+  position: relative;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(30px, 5vw, 58px);
+  overflow: hidden;
+  border: 0;
+  border-radius: 24px;
+  background: var(--green);
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 14px 16px 0 var(--green-pale);
+}
+
+.flashcard::after {
+  content: "?";
+  position: absolute;
+  right: 22px;
+  bottom: -55px;
+  color: rgba(255, 255, 255, 0.06);
+  font: 700 210px/1 var(--serif);
+}
+
+.card-index {
+  position: absolute;
+  left: 28px;
+  top: 24px;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.flashcard small {
+  position: relative;
+  z-index: 1;
+  color: var(--yellow);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.flashcard strong {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  margin-top: 12px;
+  font: 700 clamp(24px, 4vw, 38px)/1.5 var(--serif);
+}
+
+.flashcard p {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 15px 0 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.flip-hint {
+  position: absolute;
+  right: 26px;
+  bottom: 21px;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 9px;
+}
+
+.card-controls {
+  display: grid;
+  gap: 9px;
+}
+
+.card-controls .primary {
+  background: var(--orange);
+}
+
+.card-controls .secondary {
+  background: var(--white);
+}
+
+.formulas-section {
+  position: relative;
+}
+
+.formula-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) auto;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.formula-toolbar span {
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.formula-list {
+  border-top: 1px solid var(--line);
+}
+
+.formula-row {
+  display: grid;
+  grid-template-columns: 44px 170px minmax(220px, 0.9fr) minmax(240px, 1.2fr);
+  gap: 18px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.formula-row > span:first-child {
+  color: var(--orange);
+  font: 700 11px/1 var(--serif);
+}
+
+.formula-row h3 {
+  margin: 0;
+  font: 700 17px/1.35 var(--serif);
+}
+
+.formula-code {
+  color: var(--green-deep);
+  font: 600 12px/1.7 var(--serif);
+}
+
+.formula-use {
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.formula-empty {
+  padding: 40px 0;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.mistake-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1.3fr);
+  gap: 22px;
+}
+
+.mistake-form {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 26px;
+  border-radius: 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.mistake-form label {
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mistake-form textarea {
+  resize: vertical;
+}
+
+.mistake-form .primary {
+  margin-top: 4px;
+  justify-self: start;
+}
+
+.mistake-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mistake-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.mistake-item > span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--orange-pale);
+  color: #a24a31;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.mistake-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.mistake-item small {
+  display: block;
+  margin-top: 5px;
+  color: #89928e;
+  font-size: 8px;
+}
+
+.mistake-item button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.empty-state {
+  padding: 50px 24px;
+  border: 1px dashed rgba(24, 40, 37, 0.22);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.empty-state strong {
+  font: 700 20px/1.3 var(--serif);
+}
+
+.empty-state p {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.exam-section {
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.exam-card {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 46px;
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: 28px;
+  background: var(--yellow);
+}
+
+.exam-card h2 {
+  margin: 7px 0 0;
+  font: 700 clamp(30px, 4vw, 46px)/1.2 var(--serif);
+}
+
+.exam-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+}
+
+.exam-checklist label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(24, 40, 37, 0.14);
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.exam-checklist input {
+  appearance: none;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(24, 40, 37, 0.35);
+  border-radius: 5px;
+  background: transparent;
+}
+
+.exam-checklist input:checked {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 4px var(--yellow);
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 36px max(20px, calc((100% - 1180px) / 2));
+  background: var(--green-deep);
+  color: var(--white);
+}
+
+footer strong {
+  font: 700 15px/1.4 var(--serif);
+}
+
+footer p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 9px;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 10px;
+}
+
+.reveal {
+  animation: reveal 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.reveal-delay {
+  animation-delay: 120ms;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 980px) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 54px;
+  }
+
+  .hero-board {
+    max-width: 620px;
+  }
+
+  .knowledge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .practice-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .drill-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .question-map,
+  .microcopy {
+    grid-column: 1 / -1;
+  }
+
+  .mistake-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .formula-row {
+    grid-template-columns: 34px 150px 1fr;
+  }
+
+  .formula-use {
+    grid-column: 2 / -1;
+  }
+
+  .exam-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .section-shell {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .topbar {
+    height: 64px;
+    padding: 0 14px;
+  }
+
+  .brand small,
+  .icon-button {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    gap: 45px;
+    padding-top: 46px;
+    padding-bottom: 55px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 12vw, 60px);
+  }
+
+  .hero-lead {
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero-actions .primary {
+    width: fit-content;
+  }
+
+  .exam-strip {
+    gap: 20px;
+  }
+
+  .hero-board {
+    padding: 20px;
+    border-radius: 22px;
+    box-shadow: 8px 9px 0 rgba(47, 107, 85, 0.14);
+  }
+
+  .progress-layout {
+    grid-template-columns: 126px 1fr;
+  }
+
+  .progress-ring {
+    width: 126px;
+    height: 126px;
+  }
+
+  .progress-ring::before {
+    width: 100px;
+    height: 100px;
+  }
+
+  .strategy-band {
+    padding: 28px;
+  }
+
+  .section-heading,
+  .section-heading.compact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .section-heading > p {
+    text-align: left;
+  }
+
+  .rule-grid,
+  .knowledge-grid,
+  .timeline,
+  .flashcard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rule-card {
+    min-height: auto;
+  }
+
+  .today-section,
+  .plan-section,
+  .knowledge-section,
+  .formulas-section,
+  .mistakes-section,
+  .flashcard-section {
+    padding-top: 88px;
+  }
+
+  .quick-timer {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .today-card {
+    grid-template-columns: 1fr;
+  }
+
+  .today-date {
+    min-height: 120px;
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .today-date strong {
+    font-size: 58px;
+  }
+
+  .today-date small {
+    align-self: flex-end;
+    margin-bottom: 13px;
+  }
+
+  .phase-legend {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .segmented {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .plan-day {
+    grid-template-columns: 58px 1fr auto;
+    gap: 13px;
+    padding: 16px;
+  }
+
+  .plan-date strong {
+    font-size: 23px;
+  }
+
+  .practice-section {
+    padding-top: 50px;
+    padding-bottom: 55px;
+  }
+
+  .question-card {
+    min-height: auto;
+  }
+
+  .question-card h3 {
+    min-height: auto;
+  }
+
+  .drill-side {
+    display: block;
+  }
+
+  .score-board,
+  .question-map {
+    margin-top: 18px;
+  }
+
+  .flashcard {
+    min-height: 350px;
+  }
+
+  .formula-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .formula-row {
+    grid-template-columns: 30px 1fr;
+    gap: 8px 12px;
+  }
+
+  .formula-code,
+  .formula-use {
+    grid-column: 2;
+  }
+
+  .mistake-item {
+    grid-template-columns: 1fr auto;
+  }
+
+  .mistake-item > span {
+    width: fit-content;
+  }
+
+  .mistake-item p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .exam-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .topbar,
+  .settings-panel,
+  .hero-board,
+  .quick-timer,
+  .segmented,
+  .practice-section,
+  .flashcard-section,
+  .mistakes-section,
+  footer,
+  .formula-toolbar {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 20px 0;
+  }
+
+  .plan-day {
+    break-inside: avoid;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark">D</span>
+      <span>
+        <strong>离散冲刺</strong>
+        <small>14 DAY SPRINT</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#today">今日</a>
+      <a href="#plan">计划</a>
+      <a href="#knowledge">知识地图</a>
+      <a href="#practice">刷题</a>
+      <a href="#formulas">速查</a>
+      <a href="#mistakes">错题本</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="printButton" type="button" aria-label="打印计划" title="打印计划">
+        <span aria-hidden="true">↗</span>
+      </button>
+      <button class="settings-button" id="settingsButton" type="button" aria-expanded="false" aria-controls="settingsPanel">
+        设置
+      </button>
+    </div>
+  </header>
+
+  <aside class="settings-panel" id="settingsPanel" hidden>
+    <div>
+      <span class="eyebrow">考试设置</span>
+      <h2>按你的考期自动倒排</h2>
+    </div>
+    <label>
+      考试日期
+      <input id="examDateInput" type="date" aria-label="考试日期">
+    </label>
+    <label>
+      每天可学分钟数
+      <select id="dailyMinutesInput">
+        <option value="60">60 分钟</option>
+        <option value="90" selected>90 分钟</option>
+        <option value="120">120 分钟</option>
+        <option value="180">180 分钟</option>
+      </select>
+    </label>
+    <button class="primary small" id="saveSettings" type="button">保存设置</button>
+    <p class="settings-note">默认按 2026-12-23 期末考试倒排。计划任务顺序不变，日期会随考试日期整体平移。</p>
+  </aside>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">DISCRETE MATH · FINAL REVIEW</span>
+        <h1>先拿稳必得分，<br><em>再冲证明与大题。</em></h1>
+        <p class="hero-lead">
+          根据 41 张课堂投屏整理。你的复习顺序不是从第一页翻到最后一页，而是：
+          <strong>判断与符号化 → 真值表与证明 → 关系与偏序 → 图论算法</strong>。
+        </p>
+        <div class="hero-actions">
+          <a class="primary" href="#today">开始今天</a>
+          <a class="text-link" href="#plan">先看完整计划 <span>→</span></a>
+        </div>
+        <div class="exam-strip">
+          <div>
+            <span>考试日</span>
+            <strong id="examDateLabel">12 月 23 日</strong>
+          </div>
+          <div>
+            <span>距离考试</span>
+            <strong id="examCountdown">14 天</strong>
+          </div>
+          <div>
+            <span>建议节奏</span>
+            <strong id="paceLabel">每天 1.5h</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-board reveal reveal-delay">
+        <div class="board-top">
+          <span>REVIEW CONTROL</span>
+          <span class="live-dot">本地保存</span>
+        </div>
+        <div class="progress-layout">
+          <div class="progress-ring" id="overallRing" style="--progress: 0">
+            <div>
+              <strong id="overallPercent">0%</strong>
+              <span>总进度</span>
+            </div>
+          </div>
+          <div class="board-stats">
+            <div><strong id="completedTasks">0</strong><span>今日完成</span></div>
+            <div><strong id="cardsKnown">0</strong><span>闪卡掌握</span></div>
+            <div><strong id="practiceScore">0</strong><span>刷题正确</span></div>
+          </div>
+        </div>
+        <div class="next-focus">
+          <span class="eyebrow">NOW / 现在做</span>
+          <h2 id="nextFocusTitle">先完成 10 道诊断题</h2>
+          <p id="nextFocusText">找出薄弱项，今天只学“命题判断 + 五种联结词”。</p>
+          <div class="focus-meta">
+            <span id="nextFocusTime">45 分钟</span>
+            <span id="nextFocusPriority">基础必拿分</span>
+          </div>
+        </div>
+        <div class="board-tip">
+          <span aria-hidden="true">TIP</span>
+          每学完一个模块，立刻做 3–5 道题。不要攒到“都看懂了再刷”。
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell strategy-band reveal">
+      <div class="section-heading compact">
+        <div>
+          <span class="eyebrow">THE 60 / 30 / 10 RULE</span>
+          <h2>复习时间这样分</h2>
+        </div>
+        <p>最容易丢分的不是不会，而是公式混淆、漏检查条件、证明步骤跳步。</p>
+      </div>
+      <div class="rule-grid">
+        <article class="rule-card strong">
+          <span>60%</span>
+          <h3>基础 + 标准题</h3>
+          <p>真值表、幂集、关系判定、图的性质、遍历与算法格式。这些是最值得先稳住的分数。</p>
+        </article>
+        <article class="rule-card">
+          <span>30%</span>
+          <h3>证明与综合题</h3>
+          <p>等值式、推理、集合恒等式、等价关系、Hasse 图、Huffman 与生成树。</p>
+        </article>
+        <article class="rule-card">
+          <span>10%</span>
+          <h3>限时模拟</h3>
+          <p>从 12 月 21 日开始只做整卷与错题，不再开新知识点。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-shell today-section" id="today">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">TODAY'S SPRINT</span>
+          <h2>今天只做这一页</h2>
+        </div>
+        <div class="quick-timer" aria-label="番茄钟">
+          <button id="timerToggle" type="button">开始专注</button>
+          <strong id="timerDisplay">25:00</strong>
+          <button id="timerReset" type="button" aria-label="重置计时器">重置</button>
+        </div>
+      </div>
+      <div class="today-layout">
+        <article class="today-card" id="todayCard">
+          <div class="today-date">
+            <span id="todayWeekday">周三</span>
+            <strong id="todayDateNumber">09</strong>
+            <small id="todayMonth">DEC 2026</small>
+          </div>
+          <div class="today-content">
+            <div class="pill-row">
+              <span class="pill accent" id="todayPhase">基础启动</span>
+              <span class="pill" id="todayDuration">90 分钟</span>
+            </div>
+            <h3 id="todayTitle">诊断 + 命题判断</h3>
+            <p id="todayGoal">建立整门课的题型地图，并掌握命题判断和五种基本联结词。</p>
+            <div class="task-list" id="todayTasks"></div>
+            <div class="today-output">
+              <span>今日验收</span>
+              <strong id="todayOutput">能独立判断命题；能完成 8/10 道诊断题。</strong>
+            </div>
+          </div>
+        </article>
+        <aside class="focus-note">
+          <span class="eyebrow">不要这样复习</span>
+          <ul>
+            <li>只看课件不做题</li>
+            <li>公式抄一遍就算掌握</li>
+            <li>证明题跳过“为什么”</li>
+            <li>最后一天开新章节</li>
+          </ul>
+          <div class="mini-quote">
+            “每道题先明确知识点，再选择解题路线。”
+            <span>— 课堂目录原话</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-shell plan-section" id="plan">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">14-DAY ROADMAP</span>
+          <h2>从今天到考前的路线</h2>
+        </div>
+        <div class="segmented" role="tablist" aria-label="复习阶段">
+          <button class="active" type="button" data-phase="all" role="tab" aria-selected="true">全部</button>
+          <button type="button" data-phase="foundation" role="tab" aria-selected="false">基础</button>
+          <button type="button" data-phase="graph" role="tab" aria-selected="false">图论</button>
+          <button type="button" data-phase="sprint" role="tab" aria-selected="false">冲刺</button>
+        </div>
+      </div>
+      <div class="phase-legend">
+        <span><i class="legend-dot foundation"></i>逻辑 / 关系</span>
+        <span><i class="legend-dot graph"></i>图论 / 树</span>
+        <span><i class="legend-dot sprint"></i>模拟 / 补漏</span>
+      </div>
+      <div class="timeline" id="planTimeline"></div>
+    </section>
+
+    <section class="section-shell knowledge-section" id="knowledge">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">KNOWLEDGE MAP</span>
+          <h2>按“会做什么”来记</h2>
+        </div>
+        <p>点开每个模块，只检查自己能否完成右侧的动作；做不到，再回去看对应公式。</p>
+      </div>
+      <div class="knowledge-grid" id="knowledgeGrid"></div>
+    </section>
+
+    <section class="section-shell practice-section" id="practice">
+      <div class="section-heading light-heading">
+        <div>
+          <span class="eyebrow">QUICK DRILL</span>
+          <h2>20 题快检</h2>
+        </div>
+        <div class="drill-stat">
+          <strong id="drillPosition">01 / 20</strong>
+          <span id="drillStatus">还没作答</span>
+        </div>
+      </div>
+      <div class="practice-layout">
+        <article class="question-card">
+          <div class="question-top">
+            <span class="question-topic" id="questionTopic">命题逻辑</span>
+            <span class="question-count" id="questionCount">基础题</span>
+          </div>
+          <h3 id="questionText">正在加载题目…</h3>
+          <div class="answer-list" id="answerList"></div>
+          <div class="answer-feedback" id="answerFeedback" hidden aria-live="polite"></div>
+          <div class="question-actions">
+            <button class="primary" id="checkAnswer" type="button">检查答案</button>
+            <button class="secondary" id="nextQuestion" type="button" disabled>下一题</button>
+          </div>
+        </article>
+        <aside class="drill-side">
+          <div class="drill-progress">
+            <span>完成进度</span>
+            <div class="bar"><i id="drillBar"></i></div>
+            <strong id="drillPercent">0%</strong>
+          </div>
+          <div class="score-board">
+            <div><strong id="drillCorrect">0</strong><span>答对</span></div>
+            <div><strong id="drillWrong">0</strong><span>答错</span></div>
+          </div>
+          <div class="question-map" id="questionMap" aria-label="题号导航"></div>
+          <p class="microcopy">错题会自动进入你的错题本。先理解错误原因，再记答案。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-shell flashcard-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ACTIVE RECALL</span>
+          <h2>考前闪卡</h2>
+        </div>
+        <button class="text-button" id="shuffleCards" type="button">打乱顺序 ↻</button>
+      </div>
+      <div class="flashcard-layout">
+        <button class="flashcard" id="flashcard" type="button" aria-label="翻开闪卡答案">
+          <span class="card-index" id="cardIndex">01 / 12</span>
+          <small id="cardTopic">命题逻辑</small>
+          <strong id="cardQuestion">点击查看问题</strong>
+          <p id="cardAnswer" hidden></p>
+          <span class="flip-hint" id="flipHint">点击翻面</span>
+        </button>
+        <div class="card-controls">
+          <button class="primary" id="cardKnown" type="button">我记住了</button>
+          <button class="secondary" id="cardReview" type="button">还要再看</button>
+          <button class="text-button" id="nextCard" type="button">换一张 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell formulas-section" id="formulas">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">LAST-MINUTE SHEET</span>
+          <h2>公式与算法速查</h2>
+        </div>
+        <p>考前只反复看这里。每个公式旁边都写了“什么时候用”。</p>
+      </div>
+      <div class="formula-toolbar">
+        <input id="formulaSearch" type="search" placeholder="搜索：德摩根、Hasse、Huffman、握手…" aria-label="搜索速查表">
+        <span id="formulaCount">12 条</span>
+      </div>
+      <div class="formula-list" id="formulaList"></div>
+    </section>
+
+    <section class="section-shell mistakes-section" id="mistakes">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ERROR LOGBOOK</span>
+          <h2>错题不是收藏，是复查</h2>
+        </div>
+        <span class="pill" id="mistakeCount">0 条待复盘</span>
+      </div>
+      <div class="mistake-layout">
+        <form class="mistake-form" id="mistakeForm">
+          <label for="mistakeTopic">错题所属模块</label>
+          <select id="mistakeTopic">
+            <option>命题逻辑</option>
+            <option>谓词逻辑</option>
+            <option>集合</option>
+            <option>关系</option>
+            <option>偏序 / 函数</option>
+            <option>图论</option>
+            <option>树 / 遍历</option>
+            <option>最小生成树</option>
+            <option>其他</option>
+          </select>
+          <label for="mistakeReason">错因（写具体：漏条件 / 公式混 / 计算错）</label>
+          <textarea id="mistakeReason" rows="5" placeholder="例：把反对称误判成“没有对称边”；原因是把定义里的“若二者都在关系中”漏掉了。" required></textarea>
+          <button class="primary" type="submit">加入错题本</button>
+        </form>
+        <div class="mistake-list" id="mistakeList">
+          <div class="empty-state">
+            <strong>还没有错题</strong>
+            <p>刷题答错时会自动记录；你也可以在左侧手动添加。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell exam-section">
+      <div class="exam-card">
+        <div>
+          <span class="eyebrow">EXAM-DAY CHECKLIST</span>
+          <h2>进考场前只确认这些</h2>
+        </div>
+        <div class="exam-checklist">
+          <label><input type="checkbox" data-exam-check="truth"> 真值表按固定顺序，逐行求值</label>
+          <label><input type="checkbox" data-exam-check="quantifier"> 全称配蕴涵，存在配合取</label>
+          <label><input type="checkbox" data-exam-check="relation"> 关系性质逐项找反例</label>
+          <label><input type="checkbox" data-exam-check="hasse"> Hasse 图去自环、去传递边、去箭头</label>
+          <label><input type="checkbox" data-exam-check="graph"> 欧拉看度数，哈密顿看充分/必要条件</label>
+          <label><input type="checkbox" data-exam-check="algorithm"> MST 写清算法步骤和表格</label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>离散数学 · 期末冲刺</strong>
+      <p>依据课堂投屏整理，共 41 页。覆盖范围以老师最终通知为准。</p>
+    </div>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+
+  <script>
+const STORAGE_KEY = "discrete-math-sprint-v1";
+
+const defaultState = {
+  examDate: "2026-12-23",
+  dailyMinutes: 90,
+  tasks: {},
+  cards: {},
+  examChecks: {},
+  mistakes: [],
+  drill: {
+    answers: {},
+    current: 0
+  }
+};
+
+const planDays = [
+  {
+    phase: "foundation",
+    title: "诊断 + 命题判断",
+    goal: "先知道自己哪里薄弱，再拿下命题判断和五种基本联结词。",
+    duration: "75 分钟",
+    output: "能独立判断命题，并完成 8/10 道诊断题。",
+    priority: "基础必拿分",
+    tasks: [
+      ["10 道诊断题", "15 分钟"],
+      ["命题定义 + 反例", "20 分钟"],
+      ["5 种联结词辨析", "25 分钟"],
+      ["错题复述一遍", "15 分钟"]
+    ],
+    tags: ["命题判断", "五种联结词", "诊断"]
+  },
+  {
+    phase: "foundation",
+    title: "符号化 + 真值表",
+    goal: "把自然语言稳定翻译成公式，并按固定顺序写完整真值表。",
+    duration: "90 分钟",
+    output: "独立完成 4 道符号化、3 张真值表，并判断公式类型。",
+    priority: "高频计算题",
+    tasks: [
+      ["先命名原子命题", "15 分钟"],
+      ["再找联结词", "20 分钟"],
+      ["完整写 3 张真值表", "40 分钟"],
+      ["检查 T/F 顺序", "15 分钟"]
+    ],
+    tags: ["符号化", "真值表", "重言式"]
+  },
+  {
+    phase: "foundation",
+    title: "逻辑等值式 + 推理证明",
+    goal: "熟到能直接识别德摩根、分配、吸收与蕴涵等值式。",
+    duration: "100 分钟",
+    output: "独立证明 2 个等值式、2 个推理，并写清每一步依据。",
+    priority: "证明重点",
+    tasks: [
+      ["默写 5 组等值式", "20 分钟"],
+      ["做 2 道等值式证明", "35 分钟"],
+      ["做 2 道推理证明", "35 分钟"],
+      ["重写跳步的地方", "10 分钟"]
+    ],
+    tags: ["等值式证明", "推理规则", "三段论"]
+  },
+  {
+    phase: "foundation",
+    title: "谓词逻辑",
+    goal: "掌握全称配蕴涵、存在配合取，并能写出前束范式。",
+    duration: "145 分钟",
+    output: "完成 6 句符号化、3 个量词否定、2 个前束范式。",
+    priority: "易错高频",
+    tasks: [
+      ["量词与辖域复习", "25 分钟"],
+      ["6 句符号化", "40 分钟"],
+      ["量词否定等值式", "30 分钟"],
+      ["前束范式 2 题", "40 分钟"],
+      ["整理全称/存在错误", "10 分钟"]
+    ],
+    tags: ["全称量词", "存在量词", "前束范式"]
+  },
+  {
+    phase: "foundation",
+    title: "集合 + 关系表示",
+    goal: "会算幂集与集合运算，能在集合、矩阵、关系图之间转换。",
+    duration: "135 分钟",
+    output: "完成 1 道幂集、1 道集合证明、2 组三种关系表示转换。",
+    priority: "基础综合",
+    tasks: [
+      ["幂集元素个数", "20 分钟"],
+      ["集合恒等式证明", "35 分钟"],
+      ["关系集合表示", "25 分钟"],
+      ["矩阵 / 关系图转换", "40 分钟"],
+      ["检查空集与自环", "15 分钟"]
+    ],
+    tags: ["幂集", "集合证明", "关系矩阵"]
+  },
+  {
+    phase: "foundation",
+    title: "关系性质 + 闭包 + 等价关系",
+    goal: "四种性质会找反例，三种闭包会补齐，等价类会写划分。",
+    duration: "130 分钟",
+    output: "完成 4 组性质判断、1 组闭包、2 道等价关系与划分。",
+    priority: "大题核心",
+    tasks: [
+      ["四种性质逐项判定", "35 分钟"],
+      ["传递性专项反例", "25 分钟"],
+      ["自反 / 对称 / 传递闭包", "30 分钟"],
+      ["等价关系与划分互写", "30 分钟"],
+      ["同余关系速记", "10 分钟"]
+    ],
+    tags: ["关系性质", "闭包", "等价类", "同余"]
+  },
+  {
+    phase: "foundation",
+    title: "偏序 + 哈斯图 + 函数",
+    goal: "画对 Hasse 图，分清极大/最大、上界/上确界与单满双射。",
+    duration: "120 分钟",
+    output: "独立画 1 张 Hasse 图并标全四类特殊元素；完成 3 道函数判定。",
+    priority: "综合大题",
+    tasks: [
+      ["Hasse 图三步法", "25 分钟"],
+      ["极大/最大/上下界", "30 分钟"],
+      ["单射、满射、双射", "40 分钟"],
+      ["整除关系专项", "15 分钟"],
+      ["整理定义差异", "10 分钟"]
+    ],
+    tags: ["Hasse 图", "上下确界", "单满双射"]
+  },
+  {
+    phase: "foundation",
+    title: "第一阶段复盘",
+    goal: "用一次限时小测检验逻辑、集合、关系与函数，停止盲目翻课件。",
+    duration: "110 分钟",
+    output: "做 1 套 60 分钟小测，整理不超过 10 个真正薄弱点。",
+    priority: "阶段验收",
+    tasks: [
+      ["60 分钟闭卷小测", "60 分钟"],
+      ["逐题标知识点", "20 分钟"],
+      ["只重做错题", "20 分钟"],
+      ["写出 3 个最高频错因", "10 分钟"]
+    ],
+    tags: ["限时小测", "错因分类", "第一阶段"]
+  },
+  {
+    phase: "graph",
+    title: "图论基础",
+    goal: "掌握握手定理、度数列、完全图、圈与图同构。",
+    duration: "105 分钟",
+    output: "完成 4 道度数列、2 道完全图/圈、2 道同构判断。",
+    priority: "计算必得分",
+    tasks: [
+      ["握手定理与度数列", "35 分钟"],
+      ["可图化 / 可简单图化", "30 分钟"],
+      ["完全图与圈 Kₙ / Cₙ", "20 分钟"],
+      ["图同构判据", "20 分钟"]
+    ],
+    tags: ["握手定理", "度数列", "图同构"]
+  },
+  {
+    phase: "graph",
+    title: "欧拉 / 哈密顿 / 二部图 + 树",
+    goal: "看到图先抓条件：连通、奇度点、奇圈、顶点与边数。",
+    duration: "125 分钟",
+    output: "完成 3 道欧拉图、2 道二部图、2 道哈密顿条件、3 道树。",
+    priority: "判定高频",
+    tasks: [
+      ["欧拉回路充要条件", "30 分钟"],
+      ["二部图与奇圈", "25 分钟"],
+      ["哈密顿必要条件", "25 分钟"],
+      ["树的性质与 n−1 条边", "35 分钟"],
+      ["画图验证", "10 分钟"]
+    ],
+    tags: ["欧拉图", "二部图", "哈密顿图", "树"]
+  },
+  {
+    phase: "graph",
+    title: "Huffman + 遍历 + 波兰式",
+    goal: "固定算法格式：从小到大合并、按根位置遍历、按方向求值。",
+    duration: "150 分钟",
+    output: "完整构造 1 棵 Huffman 树并编码；完成 2 组三种遍历与 3 个表达式。",
+    priority: "大题高频",
+    tasks: [
+      ["Huffman 合并过程", "45 分钟"],
+      ["生成编码并算 W(T)", "25 分钟"],
+      ["先 / 中 / 后序遍历", "35 分钟"],
+      ["波兰式与逆波兰式", "35 分钟"],
+      ["检查左右子树顺序", "10 分钟"]
+    ],
+    tags: ["Huffman 编码", "二叉树遍历", "波兰符号法"]
+  },
+  {
+    phase: "graph",
+    title: "最小生成树 + 图论测试",
+    goal: "分别练熟 Kruskal 与 Prim，并能在表格里展示选边过程。",
+    duration: "145 分钟",
+    output: "各完成 1 道 Kruskal/Prim，并完成一套 45 分钟图论题。",
+    priority: "算法大题",
+    tasks: [
+      ["Kruskal 选边规则", "35 分钟"],
+      ["Prim 扩展规则", "35 分钟"],
+      ["45 分钟图论测试", "45 分钟"],
+      ["复盘算法格式", "30 分钟"]
+    ],
+    tags: ["Kruskal", "Prim", "生成树", "图论测试"]
+  },
+  {
+    phase: "sprint",
+    title: "全真模拟",
+    goal: "按考试时长闭卷完成整卷，不查公式，不中途换题。",
+    duration: "120 分钟",
+    output: "得到真实分数，并把错误分成“不会 / 记混 / 算错 / 漏条件”。",
+    priority: "冲刺模拟",
+    tasks: [
+      ["考前 10 分钟公式速览", "10 分钟"],
+      ["闭卷完成模拟卷", "90 分钟"],
+      ["批改并分类错因", "20 分钟"]
+    ],
+    tags: ["闭卷整卷", "时间分配", "错因归类"]
+  },
+  {
+    phase: "sprint",
+    title: "补漏 + 第二次模拟",
+    goal: "只处理模拟暴露出的薄弱点，再以半套卷检查速度与准确率。",
+    duration: "135 分钟",
+    output: "考前不再有“看到名字却想不起步骤”的章节。",
+    priority: "最后补漏",
+    tasks: [
+      ["复盘最高频 5 个错点", "35 分钟"],
+      ["二刷典型证明 / 算法", "35 分钟"],
+      ["半套限时卷", "45 分钟"],
+      ["背诵考前清单", "20 分钟"]
+    ],
+    tags: ["高频错题", "二次模拟", "考前清单"]
+  }
+];
+
+const knowledgeTopics = [
+  {
+    title: "命题逻辑",
+    summary: "从“是不是命题”一路走到符号化、真值表、等值证明与推理证明。",
+    tags: ["7 类核心题型", "证明"],
+    checks: [
+      "能排除感叹句、祈使句、疑问句与无法判断真假的句子",
+      "看到“只要…就… / 如果…则…”能写成 p→q",
+      "能固定原子命题顺序并写完整真值表",
+      "证明每一步都能说出用了哪条等值式或推理规则"
+    ],
+    formula: "p→q ≡ ¬p∨q；¬(p∨q) ≡ ¬p∧¬q；¬(p∧q) ≡ ¬p∨¬q"
+  },
+  {
+    title: "谓词逻辑",
+    summary: "重点是量词、辖域、符号化和前束范式。老师明确提醒全称与存在的组合方式不同。",
+    tags: ["符号化", "前束范式"],
+    checks: [
+      "全称量词下，特性谓词作为蕴涵式前件",
+      "存在量词下，特性谓词作为合取项",
+      "能由括号判断量词辖域",
+      "能把量词逐步移到公式最前，得到前束范式"
+    ],
+    formula: "∀xP(x) ≡ ¬∃x¬P(x)；∃xP(x) ≡ ¬∀x¬P(x)"
+  },
+  {
+    title: "集合",
+    summary: "幂集与差集是入口，集合恒等式证明要写出依据，不能只写“显然”。",
+    tags: ["幂集", "恒等式证明"],
+    checks: [
+      "若 |A|=n，则 |P(A)|=2ⁿ，且包含 ∅ 与 A",
+      "A−B 只保留 A 中不属于 B 的元素",
+      "会用命题演算或等式置换两种方法证明",
+      "并能处理全集 U 下的补集记号"
+    ],
+    formula: "P(A)={X | X⊆A}；A−B=A∩Bᶜ；|A|=n ⇒ |P(A)|=2ⁿ"
+  },
+  {
+    title: "关系",
+    summary: "关系有集合、矩阵、关系图三种表示；性质判断与闭包、等价关系是一条主线。",
+    tags: ["四种性质", "闭包", "等价类"],
+    checks: [
+      "能在三种表示之间转换且元素顺序一致",
+      "自反看所有 (x,x)，对称与反对称能区分",
+      "传递性检查所有可衔接的 (x,y),(y,z)",
+      "等价关系同时满足自反、对称、传递，并能写出划分"
+    ],
+    formula: "r(R)=R∪Iₐ；s(R)=R∪R⁻¹；t(R) 补齐所有正长度路径的端点"
+  },
+  {
+    title: "偏序与函数",
+    summary: "Hasse 图与特殊元素很容易混；函数判定则要分别完成单射和满射。",
+    tags: ["Hasse 图", "上下确界", "映射"],
+    checks: [
+      "画 Hasse 图：去自环、去传递边、去箭头、小下大上",
+      "极大元 vs 最大元、极小元 vs 最小元能举例区分",
+      "上确界 = 上界中的最小元；下确界 = 下界中的最大元",
+      "单射证 f(x₁)=f(x₂)⇒x₁=x₂；满射要验证原像落在定义域"
+    ],
+    formula: "单射：f(x₁)=f(x₂)⇒x₁=x₂；满射：∀y∈B，∃x∈A，f(x)=y"
+  },
+  {
+    title: "图论、树与算法",
+    summary: "后半段的核心是条件识别和固定步骤。会写过程，比只看懂答案更重要。",
+    tags: ["欧拉", "Huffman", "MST"],
+    checks: [
+      "握手定理：度数和为偶数，无向图度数和 = 2m",
+      "欧拉图看连通和奇度点；二部图看奇圈",
+      "Huffman 每次合并最小两权，遍历按根的位置区分",
+      "Kruskal 按权排序避环；Prim 从当前树向外选最小边"
+    ],
+    formula: "树：n 个顶点、n−1 条边；W(T)=Σ wᵢdᵢ；欧拉图 ⇔ 连通且无奇度点"
+  }
+];
+
+const questions = [
+  {
+    topic: "命题判断",
+    type: "基础题",
+    q: "下面哪一句是命题？",
+    options: ["请把作业交上来。", "x + 1 = 3。", "2026 年是闰年。", "这门课难吗？"],
+    answer: 2,
+    explain: "命题必须是陈述句，并且真值唯一。“2026 年是闰年”真假确定；x 未指定时，x+1=3 无法判断。"
+  },
+  {
+    topic: "命题逻辑",
+    type: "基础题",
+    q: "条件命题 p→q 在什么情况下为假？",
+    options: ["p 真、q 真", "p 真、q 假", "p 假、q 真", "p 假、q 假"],
+    answer: 1,
+    explain: "p→q 只在“前件真、后件假”时为假；前件为假时整个条件命题为真。"
+  },
+  {
+    topic: "等值式",
+    type: "公式题",
+    q: "下列哪个等式正确？",
+    options: ["¬(p∧q) ≡ ¬p∧¬q", "p→q ≡ q→p", "¬(p∨q) ≡ ¬p∧¬q", "p∨(p∧q) ≡ q"],
+    answer: 2,
+    explain: "这是德摩根律：否定“或”会变成“且”，并分别否定两个原子命题。"
+  },
+  {
+    topic: "推理证明",
+    type: "规则题",
+    q: "已知 p→q 与 ¬q，可以推出什么？",
+    options: ["p", "¬p", "q", "p∧q"],
+    answer: 1,
+    explain: "这是拒取式：p→q 与 ¬q 推出 ¬p。注意与“p→q，p ⇒ q”的假言推理区分。"
+  },
+  {
+    topic: "谓词逻辑",
+    type: "符号化",
+    q: "“所有学生都通过了考试”最适合符号化为？",
+    options: ["∀x(S(x)∧P(x))", "∀x(S(x)→P(x))", "∃x(S(x)→P(x))", "∃x(S(x)∧P(x))"],
+    answer: 1,
+    explain: "全称量词通常配蕴涵：若 x 是学生，则 x 通过考试。直接用 ∧ 会额外断言“所有对象都是学生”。"
+  },
+  {
+    topic: "谓词逻辑",
+    type: "符号化",
+    q: "“有些学生通过了考试”最适合符号化为？",
+    options: ["∀x(S(x)→P(x))", "∃x(S(x)∧P(x))", "∃x(S(x)→P(x))", "∀x(S(x)∨P(x))"],
+    answer: 1,
+    explain: "存在量词通常配合取：存在一个 x，它既是学生又通过考试。"
+  },
+  {
+    topic: "集合",
+    type: "计算题",
+    q: "若集合 A 有 4 个元素，则幂集 P(A) 有多少个元素？",
+    options: ["4", "8", "16", "32"],
+    answer: 2,
+    explain: "每个元素都有“选或不选”两种可能，所以 |P(A)|=2⁴=16。"
+  },
+  {
+    topic: "关系性质",
+    type: "定义题",
+    q: "一个关系成为等价关系，必须同时具有哪些性质？",
+    options: ["自反、对称、传递", "自反、反对称、传递", "对称、反对称、传递", "自反、对称、反对称"],
+    answer: 0,
+    explain: "等价关系定义就是自反、对称、传递。自反、反对称、传递构成偏序关系。"
+  },
+  {
+    topic: "关系性质",
+    type: "反例题",
+    q: "判断传递性时，下面哪种情况会直接给出反例？",
+    options: ["存在 (x,x)", "有 (x,y) 和 (y,z)，却没有 (x,z)", "有 (x,y) 也有 (y,x)", "没有自环"],
+    answer: 1,
+    explain: "传递性要求：只要存在 x→y 和 y→z 的两步路径，就必须有 x→z 的直接关系。"
+  },
+  {
+    topic: "偏序关系",
+    type: "概念题",
+    q: "Hasse 图中“极大元”的正确理解是？",
+    options: ["图中位置最高的元素", "没有比它更大的集合内元素", "所有元素中最大的那个", "可以到达所有其他元素的元素"],
+    answer: 1,
+    explain: "极大元只要求不存在集合内比它更大的元素；最大元还要求它能与所有元素比较且不小于它们。"
+  },
+  {
+    topic: "函数",
+    type: "证明题",
+    q: "证明 f:A→B 是单射，标准起点是？",
+    options: ["任取 y∈B，求 x", "设 f(x₁)=f(x₂)，推出 x₁=x₂", "证明 A 和 B 元素数相等", "画出函数图像"],
+    answer: 1,
+    explain: "单射的核心是没有两个不同原像映到同一像，因此设两个像相等再推原像相等。"
+  },
+  {
+    topic: "图论基础",
+    type: "定理题",
+    q: "关于无向图的握手定理，正确的是？",
+    options: ["所有顶点度数之和等于边数", "所有顶点度数之和等于 2m", "每个顶点度数必为偶数", "边数等于顶点数减一"],
+    answer: 1,
+    explain: "每条边贡献 2 个端点度数，因此 Σd(v)=2m，度数之和必为偶数。"
+  },
+  {
+    topic: "欧拉图",
+    type: "判定题",
+    q: "按课件结论，无向图 G 是欧拉图的充要条件是？",
+    options: ["没有奇圈", "连通且没有奇度顶点", "每个顶点度数相同", "有哈密顿回路"],
+    answer: 1,
+    explain: "欧拉图要求能经过每条边恰好一次并回到起点；充要条件是连通且所有顶点度数为偶数。"
+  },
+  {
+    topic: "二部图",
+    type: "判定题",
+    q: "一个无向图是二部图的充要条件是？",
+    options: ["没有偶圈", "没有奇圈", "所有顶点度数为偶数", "是连通图"],
+    answer: 1,
+    explain: "二部图不能容纳奇数长度的回路；反过来，没有奇圈的无向图可以二部划分。"
+  },
+  {
+    topic: "树",
+    type: "性质题",
+    q: "一棵含 n 个顶点的无向树有多少条边？",
+    options: ["n", "n−1", "2n", "n+1"],
+    answer: 1,
+    explain: "无向树连通且无回路，必有 n−1 条边。"
+  },
+  {
+    topic: "Huffman",
+    type: "算法题",
+    q: "Huffman 算法每一步合并什么？",
+    options: ["任意两个结点", "当前权值最小的两个结点", "距离根最远的两个结点", "度数最大的两个顶点"],
+    answer: 1,
+    explain: "每次选当前权值最小的两个结点合并，新分支点权值为二者之和，直到只剩一个根。"
+  },
+  {
+    topic: "二叉树遍历",
+    type: "顺序题",
+    q: "中序遍历的顺序是？",
+    options: ["根、左、右", "左、根、右", "左、右、根", "右、根、左"],
+    answer: 1,
+    explain: "先序是根左右，中序是左根右，后序是左右根。"
+  },
+  {
+    topic: "逆波兰式",
+    type: "计算题",
+    q: "计算逆波兰表达式时通常怎么做？",
+    options: ["从右向左，遇到运算符算后两个数", "从左向右，遇到运算符算前两个数", "先画圈再遍历", "只看优先级不看栈"],
+    answer: 1,
+    explain: "逆波兰式从左向右读，遇到运算符就取前面两个操作数计算；波兰式则从右向左。"
+  },
+  {
+    topic: "最小生成树",
+    type: "算法题",
+    q: "Kruskal 算法选择边的正确原则是？",
+    options: ["从任一顶点向外扩散", "按权值从小到大选，并避免成环", "只选与最小度顶点相连的边", "每次选最长边"],
+    answer: 1,
+    explain: "Kruskal 先按权值排序，再依次选不会形成回路的边，直到选够 n−1 条边。"
+  },
+  {
+    topic: "最小生成树",
+    type: "算法题",
+    q: "Prim 算法与 Kruskal 最明显的区别是？",
+    options: ["Prim 只能用于有向图", "Prim 从当前树向外扩展一个顶点", "Kruskal 不需要权值", "Prim 不允许有环"],
+    answer: 1,
+    explain: "Prim 维护一个逐步长大的顶点集合，每次选连接“树内—树外”的最小权边。"
+  }
+];
+
+const flashcards = [
+  {
+    topic: "命题逻辑",
+    q: "五种基本联结词分别满足什么真值条件？",
+    a: "否定 ¬p 取反；合取 p∧q 两者都真才真；析取 p∨q 至少一个真；蕴涵 p→q 只在前件真、后件假时假；等价 p↔q 两者真值相同。"
+  },
+  {
+    topic: "等值式",
+    q: "写出德摩根律、蕴涵等值式与吸收律。",
+    a: "¬(p∨q)≡¬p∧¬q；¬(p∧q)≡¬p∨¬q；p→q≡¬p∨q；p∨(p∧q)≡p；p∧(p∨q)≡p。"
+  },
+  {
+    topic: "推理规则",
+    q: "假言推理、拒取式、假言三段论分别是什么？",
+    a: "假言推理：p→q, p ⇒ q；拒取式：p→q, ¬q ⇒ ¬p；假言三段论：p→q, q→r ⇒ p→r。"
+  },
+  {
+    topic: "谓词逻辑",
+    q: "全称量词和存在量词与被判定性质怎样组合？",
+    a: "全称量词配蕴涵：∀x(P(x)→Q(x))；存在量词配合取：∃x(P(x)∧Q(x))。"
+  },
+  {
+    topic: "谓词逻辑",
+    q: "写出两个量词否定等值式。",
+    a: "¬∀xP(x)≡∃x¬P(x)；¬∃xP(x)≡∀x¬P(x)。否定后量词翻转，谓词取否。"
+  },
+  {
+    topic: "集合",
+    q: "幂集元素个数公式是什么？A−B 保留什么？",
+    a: "若 |A|=n，则 |P(A)|=2ⁿ；P(A) 包含所有子集，包括 ∅ 与 A。A−B={x|x∈A 且 x∉B}，只保留 A 独有的元素。"
+  },
+  {
+    topic: "关系",
+    q: "自反、对称、反对称、传递分别怎样快速检查？",
+    a: "自反看所有 (x,x)；对称检查每对出现的反向边；反对称要求 x≠y 时不能双向都有；传递检查所有可衔接的 (x,y),(y,z) 是否都有 (x,z)。"
+  },
+  {
+    topic: "等价关系",
+    q: "等价关系与集合划分怎样对应？",
+    a: "等价关系同时自反、对称、传递。每个元素生成一个等价类；不同等价类两两不交，所有等价类的并是整个集合，因此形成划分。"
+  },
+  {
+    topic: "偏序关系",
+    q: "画 Hasse 图的四步操作是什么？",
+    a: "删全部自环；删可由传递性推出的边，只保留覆盖关系；小元素放下、大元素放上；去掉边箭头。"
+  },
+  {
+    topic: "图论",
+    q: "欧拉图、二部图和树的典型判定条件。",
+    a: "欧拉图：连通且无奇度顶点；二部图：没有奇圈；无向树：连通无回路，n 个顶点有 n−1 条边。"
+  },
+  {
+    topic: "二叉树",
+    q: "先序、中序、后序遍历与 Huffman 的核心顺序。",
+    a: "先序根左右，中序左根右，后序左右根。Huffman 每次合并当前权值最小的两个结点，新分支点权值为两者之和。"
+  },
+  {
+    topic: "MST",
+    q: "Kruskal 与 Prim 的一句话区别。",
+    a: "Kruskal 按边权从小到大选边并避开回路；Prim 从一棵树向外选连接树内与树外的最小权边。"
+  }
+];
+
+const formulas = [
+  ["01", "真值条件", "p→q 仅在 p 真、q 假时为假", "符号化、真值表、条件判断题"],
+  ["02", "德摩根律", "¬(p∨q) ≡ ¬p∧¬q；¬(p∧q) ≡ ¬p∨¬q", "等值式证明、公式化简"],
+  ["03", "常用等值式", "p→q≡¬p∨q；p∨(p∧q)≡p", "把条件式化简为基本联结词"],
+  ["04", "推理规则", "p→q, p⇒q；p→q, ¬q⇒¬p", "命题逻辑推理证明"],
+  ["05", "量词 — 性质", "∀：性质作蕴涵前件；∃：性质作合取项", "自然语言符号化，避免全称直接写 ∧"],
+  ["06", "量词否定", "¬∀xP(x)≡∃x¬P(x)；¬∃xP(x)≡∀x¬P(x)", "否定量词句、化简"],
+  ["07", "幂集", "|A|=n ⇒ |P(A)|=2ⁿ；P(A) 含 ∅ 和 A", "幂集个数、列出全部子集"],
+  ["08", "关系性质", "等价：自反+对称+传递；偏序：自反+反对称+传递", "先辨关系类型，再逐性检查"],
+  ["09", "闭包", "自反补自环；对称补反向边；传递补路径端点", "关系图补齐，闭包计算"],
+  ["10", "Hasse 图", "去自环 → 去传递边 → 小下大上 → 去箭头", "偏序关系作图、特殊元素"],
+  ["11", "图论判定", "欧拉：连通且无奇度点；二部：无奇圈；树：n−1 条边", "图的性质与结构判定"],
+  ["12", "Huffman / MST", "Huffman 合并最小两权；Kruskal 排序避环；Prim 向外扩展", "算法题过程、编码、生成树"]
+];
+
+let state = loadState();
+let currentPhase = "all";
+let currentQuestion = clampIndex(state.drill.current, questions.length);
+let selectedAnswer = null;
+let drillChecked = state.drill.answers[currentQuestion] !== undefined;
+let currentCard = 0;
+let cardFlipped = false;
+let timerSeconds = 25 * 60;
+let timerId = null;
+let timerRunning = false;
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return {
+      ...defaultState,
+      ...saved,
+      tasks: { ...defaultState.tasks, ...(saved?.tasks || {}) },
+      cards: { ...defaultState.cards, ...(saved?.cards || {}) },
+      examChecks: { ...defaultState.examChecks, ...(saved?.examChecks || {}) },
+      mistakes: Array.isArray(saved?.mistakes) ? saved.mistakes : [],
+      drill: { ...defaultState.drill, ...(saved?.drill || {}) }
+    };
+  } catch {
+    return structuredClone(defaultState);
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function clampIndex(value, length) {
+  const parsed = Number.isInteger(value) ? value : 0;
+  return Math.min(Math.max(parsed, 0), length - 1);
+}
+
+function parseDateOnly(value) {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function toDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function addDays(date, amount) {
+  const result = new Date(date);
+  result.setDate(result.getDate() + amount);
+  return result;
+}
+
+function diffCalendarDays(a, b) {
+  const start = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+  const end = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+  return Math.round((end - start) / 86400000);
+}
+
+function getPlanDates() {
+  const exam = parseDateOnly(state.examDate);
+  return planDays.map((_, index) => addDays(exam, index - planDays.length));
+}
+
+function getTodayPlanIndex() {
+  const today = new Date();
+  const dates = getPlanDates();
+  const exact = dates.findIndex((date) => diffCalendarDays(today, date) === 0);
+  if (exact >= 0) return exact;
+  if (today < dates[0]) return 0;
+  if (today > dates[dates.length - 1]) return dates.length - 1;
+  return dates.reduce((best, date, index) => {
+    const distance = Math.abs(diffCalendarDays(today, date));
+    return distance < best.distance ? { index, distance } : best;
+  }, { index: 0, distance: Infinity }).index;
+}
+
+function formatMonthDay(date) {
+  return `${date.getMonth() + 1} 月 ${date.getDate()} 日`;
+}
+
+function formatShortMonth(date) {
+  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  return `${months[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+function weekdayCN(date) {
+  return ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][date.getDay()];
+}
+
+function renderExamMeta() {
+  const exam = parseDateOnly(state.examDate);
+  const today = new Date();
+  const days = diffCalendarDays(today, exam);
+  document.getElementById("examDateLabel").textContent = formatMonthDay(exam);
+  document.getElementById("examCountdown").textContent = days > 0 ? `${days} 天` : days === 0 ? "今天" : "已结束";
+  const paceLabels = {
+    60: "每天约 1h",
+    90: "每天 1.5h",
+    120: "每天 2h",
+    180: "每天约 3h"
+  };
+  document.getElementById("paceLabel").textContent = paceLabels[state.dailyMinutes] || `每天 ${state.dailyMinutes} min`;
+}
+
+function renderToday() {
+  const index = getTodayPlanIndex();
+  const day = planDays[index];
+  const date = new Date();
+  document.getElementById("todayWeekday").textContent = weekdayCN(date);
+  document.getElementById("todayDateNumber").textContent = String(date.getDate()).padStart(2, "0");
+  document.getElementById("todayMonth").textContent = formatShortMonth(date);
+  document.getElementById("todayPhase").textContent =
+    day.phase === "foundation" ? "基础推进" : day.phase === "graph" ? "图论攻坚" : "冲刺模拟";
+  document.getElementById("todayDuration").textContent = day.duration;
+  document.getElementById("todayTitle").textContent = day.title;
+  document.getElementById("todayGoal").textContent = day.goal;
+  document.getElementById("todayOutput").textContent = day.output;
+
+  const taskList = document.getElementById("todayTasks");
+  taskList.innerHTML = day.tasks.map(([task, minutes], taskIndex) => {
+    const key = `task-${index}-${taskIndex}`;
+    return `
+      <label class="task-item">
+        <input type="checkbox" data-task-key="${key}" ${state.tasks[key] ? "checked" : ""}>
+        <span>${task}</span>
+        <small>${minutes}</small>
+      </label>
+    `;
+  }).join("");
+
+  taskList.querySelectorAll("input").forEach((input) => {
+    input.addEventListener("change", () => {
+      state.tasks[input.dataset.taskKey] = input.checked;
+      saveState();
+      renderStats();
+    });
+  });
+
+  document.getElementById("nextFocusTitle").textContent = day.tasks[0][0];
+  document.getElementById("nextFocusText").textContent = day.goal;
+  document.getElementById("nextFocusTime").textContent = day.duration;
+  document.getElementById("nextFocusPriority").textContent = day.priority;
+}
+
+function renderPlan() {
+  const dates = getPlanDates();
+  const todayIndex = getTodayPlanIndex();
+  const timeline = document.getElementById("planTimeline");
+  timeline.innerHTML = planDays.map((day, index) => {
+    if (currentPhase !== "all" && day.phase !== currentPhase) return "";
+    const date = dates[index];
+    const taskKeys = day.tasks.map((_, taskIndex) => `task-${index}-${taskIndex}`);
+    const done = taskKeys.every((key) => state.tasks[key]);
+    return `
+      <article class="plan-day ${index === todayIndex ? "is-today" : ""} ${done ? "is-done" : ""}" data-phase="${day.phase}">
+        <div class="plan-date">
+          <strong>${String(date.getDate()).padStart(2, "0")}</strong>
+          <span>${date.getMonth() + 1} 月 · ${weekdayCN(date)}</span>
+          <small>${index === todayIndex ? "今天" : `D-${planDays.length - index}`}</small>
+        </div>
+        <div class="plan-copy">
+          <h3>${day.title}</h3>
+          <p>${day.goal}</p>
+          <div class="plan-focus">${day.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+        </div>
+        <label class="plan-check" title="标记这个阶段已完成">
+          <input type="checkbox" data-plan-done="${index}" ${done ? "checked" : ""} aria-label="${day.title}已完成">
+        </label>
+      </article>
+    `;
+  }).join("");
+
+  timeline.querySelectorAll("[data-plan-done]").forEach((input) => {
+    input.addEventListener("change", () => {
+      const index = Number(input.dataset.planDone);
+      planDays[index].tasks.forEach((_, taskIndex) => {
+        state.tasks[`task-${index}-${taskIndex}`] = input.checked;
+      });
+      saveState();
+      renderPlan();
+      renderStats();
+    });
+  });
+}
+
+function renderKnowledge() {
+  const grid = document.getElementById("knowledgeGrid");
+  grid.innerHTML = knowledgeTopics.map((topic, index) => `
+    <details class="topic-card" ${index === 0 ? "open" : ""}>
+      <summary>
+        <span class="topic-number">${String(index + 1).padStart(2, "0")}</span>
+        <h3>${topic.title}</h3>
+        <p>${topic.summary}</p>
+        <div class="topic-tags">${topic.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+      </summary>
+      <div class="topic-detail">
+        <h4>考前检查点</h4>
+        <ul>${topic.checks.map((check) => `<li>${check}</li>`).join("")}</ul>
+        <div class="topic-formula">${topic.formula}</div>
+      </div>
+    </details>
+  `).join("");
+}
+
+function renderDrill() {
+  const question = questions[currentQuestion];
+  selectedAnswer = state.drill.answers[currentQuestion] ?? null;
+  drillChecked = selectedAnswer !== null;
+  document.getElementById("questionTopic").textContent = question.topic;
+  document.getElementById("questionCount").textContent = question.type;
+  document.getElementById("questionText").textContent = question.q;
+  document.getElementById("drillPosition").textContent =
+    `${String(currentQuestion + 1).padStart(2, "0")} / ${String(questions.length).padStart(2, "0")}`;
+
+  const answerList = document.getElementById("answerList");
+  answerList.innerHTML = question.options.map((option, index) => `
+    <button class="answer-option ${selectedAnswer === index ? "selected" : ""}" type="button" data-answer="${index}">
+      <span>${String.fromCharCode(65 + index)}</span>
+      <span>${option}</span>
+    </button>
+  `).join("");
+
+  answerList.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (drillChecked) return;
+      selectedAnswer = Number(button.dataset.answer);
+      answerList.querySelectorAll(".answer-option").forEach((item) => item.classList.remove("selected"));
+      button.classList.add("selected");
+    });
+  });
+
+  document.getElementById("checkAnswer").disabled = drillChecked;
+  document.getElementById("nextQuestion").disabled = !drillChecked;
+  document.getElementById("nextQuestion").textContent = currentQuestion === questions.length - 1 ? "重新开始" : "下一题";
+
+  const feedback = document.getElementById("answerFeedback");
+  feedback.hidden = !drillChecked;
+
+  if (drillChecked) {
+    markAnswerState();
+    const correct = selectedAnswer === question.answer;
+    feedback.innerHTML = `<strong>${correct ? "答对了。" : "这题要再看。"}</strong> ${question.explain}`;
+    document.getElementById("drillStatus").textContent = correct ? "本题正确" : "已加入错题";
+  } else {
+    document.getElementById("drillStatus").textContent = selectedAnswer === null ? "还没作答" : "已选择，待检查";
+  }
+
+  renderDrillStats();
+}
+
+function markAnswerState() {
+  const question = questions[currentQuestion];
+  document.querySelectorAll(".answer-option").forEach((button) => {
+    const index = Number(button.dataset.answer);
+    button.disabled = true;
+    button.classList.remove("selected");
+    if (index === question.answer) button.classList.add("correct");
+    if (index === selectedAnswer && index !== question.answer) button.classList.add("wrong");
+  });
+}
+
+function checkAnswer() {
+  if (selectedAnswer === null) {
+    document.getElementById("drillStatus").textContent = "先选一个答案";
+    return;
+  }
+  state.drill.answers[currentQuestion] = selectedAnswer;
+  state.drill.current = currentQuestion;
+  if (selectedAnswer !== questions[currentQuestion].answer) {
+    addMistake(`快检第 ${currentQuestion + 1} 题（${questions[currentQuestion].topic}）：${questions[currentQuestion].explain}`, true);
+  }
+  saveState();
+  renderDrill();
+  renderStats();
+}
+
+function nextQuestion() {
+  if (currentQuestion === questions.length - 1) {
+    state.drill.current = 0;
+    state.drill.answers = {};
+    currentQuestion = 0;
+  } else {
+    currentQuestion += 1;
+    state.drill.current = currentQuestion;
+  }
+  saveState();
+  renderDrill();
+  renderStats();
+}
+
+function renderDrillStats() {
+  const answers = Object.entries(state.drill.answers);
+  const correct = answers.filter(([index, answer]) => questions[Number(index)].answer === answer).length;
+  const answered = answers.length;
+  const wrong = answered - correct;
+  document.getElementById("drillCorrect").textContent = correct;
+  document.getElementById("drillWrong").textContent = wrong;
+  document.getElementById("drillPercent").textContent = `${Math.round((answered / questions.length) * 100)}%`;
+  document.getElementById("drillBar").style.width = `${(answered / questions.length) * 100}%`;
+
+  const map = document.getElementById("questionMap");
+  map.innerHTML = questions.map((_, index) => {
+    const answer = state.drill.answers[index];
+    const className = answer === undefined ? "" : answer === questions[index].answer ? "correct" : "wrong";
+    return `<button type="button" class="${className} ${index === currentQuestion ? "current" : ""}" data-question="${index}" aria-label="第 ${index + 1} 题">${index + 1}</button>`;
+  }).join("");
+
+  map.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      currentQuestion = Number(button.dataset.question);
+      state.drill.current = currentQuestion;
+      saveState();
+      renderDrill();
+    });
+  });
+}
+
+function renderFlashcard() {
+  const card = flashcards[currentCard];
+  document.getElementById("cardIndex").textContent = `${String(currentCard + 1).padStart(2, "0")} / ${flashcards.length}`;
+  document.getElementById("cardTopic").textContent = card.topic;
+  document.getElementById("cardQuestion").textContent = card.q;
+  const answer = document.getElementById("cardAnswer");
+  answer.textContent = card.a;
+  answer.hidden = !cardFlipped;
+  document.getElementById("flipHint").textContent = cardFlipped ? "点击收起答案" : "点击翻面";
+}
+
+function renderFormulas(filter = "") {
+  const value = filter.trim().toLowerCase();
+  const filtered = formulas.filter((row) => row.join(" ").toLowerCase().includes(value));
+  document.getElementById("formulaCount").textContent = `${filtered.length} 条`;
+  const list = document.getElementById("formulaList");
+  list.innerHTML = filtered.length ? filtered.map(([number, title, code, use]) => `
+    <article class="formula-row">
+      <span>${number}</span>
+      <h3>${title}</h3>
+      <div class="formula-code">${code}</div>
+      <div class="formula-use">${use}</div>
+    </article>
+  `).join("") : `<div class="formula-empty">没有找到匹配内容，换个关键词试试。</div>`;
+}
+
+function addMistake(text, fromDrill = false) {
+  const existing = state.mistakes.some((mistake) => mistake.text === text);
+  if (existing) return;
+  state.mistakes.unshift({
+    id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
+    topic: fromDrill ? "自动收录" : document.getElementById("mistakeTopic").value,
+    text,
+    createdAt: new Date().toLocaleString("zh-CN", { hour12: false })
+  });
+  saveState();
+  renderMistakes();
+}
+
+function renderMistakes() {
+  const list = document.getElementById("mistakeList");
+  document.getElementById("mistakeCount").textContent = `${state.mistakes.length} 条待复盘`;
+  if (!state.mistakes.length) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <strong>还没有错题</strong>
+        <p>刷题答错时会自动记录；你也可以在左侧手动添加。</p>
+      </div>
+    `;
+    return;
+  }
+  list.innerHTML = state.mistakes.map((mistake) => `
+    <article class="mistake-item">
+      <span>${mistake.topic}</span>
+      <p>${escapeHtml(mistake.text)}<small>${mistake.createdAt}</small></p>
+      <button type="button" data-remove-mistake="${mistake.id}" aria-label="删除这条错题">×</button>
+    </article>
+  `).join("");
+  list.querySelectorAll("[data-remove-mistake]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.mistakes = state.mistakes.filter((item) => item.id !== button.dataset.removeMistake);
+      saveState();
+      renderMistakes();
+    });
+  });
+}
+
+function escapeHtml(value) {
+  const div = document.createElement("div");
+  div.textContent = value;
+  return div.innerHTML;
+}
+
+function renderExamChecks() {
+  document.querySelectorAll("[data-exam-check]").forEach((input) => {
+    input.checked = Boolean(state.examChecks[input.dataset.examCheck]);
+    input.addEventListener("change", () => {
+      state.examChecks[input.dataset.examCheck] = input.checked;
+      saveState();
+    });
+  });
+}
+
+function renderStats() {
+  const todayIndex = getTodayPlanIndex();
+  const todayTasks = planDays[todayIndex].tasks;
+  const completed = todayTasks.filter((_, index) => state.tasks[`task-${todayIndex}-${index}`]).length;
+  const totalDone = Object.values(state.tasks).filter(Boolean).length;
+  const totalTasks = planDays.reduce((total, day) => total + day.tasks.length, 0);
+  const percent = Math.round((totalDone / totalTasks) * 100);
+  document.getElementById("completedTasks").textContent = `${completed}/${todayTasks.length}`;
+  document.getElementById("overallPercent").textContent = `${percent}%`;
+  document.getElementById("overallRing").style.setProperty("--progress", percent);
+  const knownCards = Object.values(state.cards).filter((value) => value === "known").length;
+  document.getElementById("cardsKnown").textContent = `${knownCards}/${flashcards.length}`;
+
+  const answers = state.drill.answers;
+  const correct = Object.entries(answers).filter(([index, answer]) => questions[Number(index)].answer === answer).length;
+  document.getElementById("practiceScore").textContent = `${correct}/${questions.length}`;
+}
+
+function bindInteractions() {
+  document.querySelectorAll(".segmented button").forEach((button) => {
+    button.addEventListener("click", () => {
+      currentPhase = button.dataset.phase;
+      document.querySelectorAll(".segmented button").forEach((item) => {
+        item.classList.toggle("active", item === button);
+        item.setAttribute("aria-selected", item === button ? "true" : "false");
+      });
+      renderPlan();
+    });
+  });
+
+  document.getElementById("checkAnswer").addEventListener("click", checkAnswer);
+  document.getElementById("nextQuestion").addEventListener("click", nextQuestion);
+  document.getElementById("formulaSearch").addEventListener("input", (event) => renderFormulas(event.target.value));
+
+  document.getElementById("mistakeForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const text = document.getElementById("mistakeReason").value.trim();
+    if (!text) return;
+    addMistake(text);
+    document.getElementById("mistakeReason").value = "";
+  });
+
+  document.getElementById("flashcard").addEventListener("click", () => {
+    cardFlipped = !cardFlipped;
+    renderFlashcard();
+  });
+
+  document.getElementById("cardKnown").addEventListener("click", () => {
+    state.cards[currentCard] = "known";
+    saveState();
+    moveCard();
+    renderStats();
+  });
+
+  document.getElementById("cardReview").addEventListener("click", () => {
+    state.cards[currentCard] = "review";
+    saveState();
+    moveCard();
+    renderStats();
+  });
+
+  document.getElementById("nextCard").addEventListener("click", moveCard);
+  document.getElementById("shuffleCards").addEventListener("click", shuffleCards);
+
+  document.getElementById("settingsButton").addEventListener("click", () => {
+    const panel = document.getElementById("settingsPanel");
+    const open = panel.hidden;
+    panel.hidden = !open;
+    document.getElementById("settingsButton").setAttribute("aria-expanded", String(open));
+  });
+
+  document.getElementById("saveSettings").addEventListener("click", () => {
+    const examDate = document.getElementById("examDateInput").value;
+    const dailyMinutes = Number(document.getElementById("dailyMinutesInput").value);
+    if (examDate) state.examDate = examDate;
+    state.dailyMinutes = dailyMinutes;
+    saveState();
+    document.getElementById("settingsPanel").hidden = true;
+    document.getElementById("settingsButton").setAttribute("aria-expanded", "false");
+    renderExamMeta();
+    renderToday();
+    renderPlan();
+    renderStats();
+  });
+
+  document.getElementById("printButton").addEventListener("click", () => window.print());
+
+  document.getElementById("timerToggle").addEventListener("click", toggleTimer);
+  document.getElementById("timerReset").addEventListener("click", resetTimer);
+}
+
+function moveCard() {
+  currentCard = (currentCard + 1) % flashcards.length;
+  cardFlipped = false;
+  renderFlashcard();
+}
+
+function shuffleCards() {
+  const previous = currentCard;
+  currentCard = (currentCard + 1 + Math.floor(Math.random() * (flashcards.length - 1))) % flashcards.length;
+  if (currentCard === previous) currentCard = (currentCard + 1) % flashcards.length;
+  cardFlipped = false;
+  renderFlashcard();
+}
+
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerId);
+    timerRunning = false;
+    document.getElementById("timerToggle").textContent = "继续";
+    return;
+  }
+  timerRunning = true;
+  document.getElementById("timerToggle").textContent = "暂停";
+  timerId = setInterval(() => {
+    timerSeconds -= 1;
+    if (timerSeconds <= 0) {
+      clearInterval(timerId);
+      timerRunning = false;
+      timerSeconds = 0;
+      document.getElementById("timerToggle").textContent = "再来一轮";
+      document.getElementById("timerDisplay").textContent = "完成";
+      return;
+    }
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(timerId);
+  timerRunning = false;
+  timerSeconds = 25 * 60;
+  document.getElementById("timerToggle").textContent = "开始专注";
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const minutes = Math.floor(timerSeconds / 60);
+  const seconds = timerSeconds % 60;
+  document.getElementById("timerDisplay").textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function setInitialSettings() {
+  document.getElementById("examDateInput").value = state.examDate;
+  document.getElementById("dailyMinutesInput").value = String(state.dailyMinutes);
+}
+
+function init() {
+  setInitialSettings();
+  renderExamMeta();
+  renderToday();
+  renderPlan();
+  renderKnowledge();
+  renderDrill();
+  renderFlashcard();
+  renderFormulas();
+  renderMistakes();
+  renderExamChecks();
+  renderStats();
+  bindInteractions();
+  updateTimerDisplay();
+}
+
+init();
+
+</script>
+</body>
+</html>
