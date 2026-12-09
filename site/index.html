@@ -778,12 +778,19 @@ a {
 
 .task-item {
   display: grid;
-  grid-template-columns: 22px 1fr auto;
+  grid-template-columns: 34px 1fr;
   align-items: center;
-  gap: 10px;
-  padding: 11px 12px;
+  gap: 8px;
+  padding: 7px 8px;
   border-radius: 11px;
   background: var(--paper);
+}
+
+.task-check {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 36px;
   cursor: pointer;
 }
 
@@ -804,19 +811,257 @@ a {
   box-shadow: inset 0 0 0 4px var(--paper);
 }
 
-.task-item span {
+.task-open {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 4px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.task-open > span {
   font-size: 11px;
   font-weight: 600;
 }
 
-.task-item small {
+.task-open small {
   color: var(--ink-soft);
   font-size: 9px;
 }
 
-.task-item:has(input:checked) span {
+.task-open i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--green);
+  font: 700 12px/1 var(--serif);
+  font-style: normal;
+}
+
+.task-item:has(input:checked) .task-open > span {
   color: var(--ink-soft);
   text-decoration: line-through;
+}
+
+.task-dialog {
+  width: min(720px, calc(100vw - 24px));
+  max-height: min(88vh, 820px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(24, 40, 37, 0.24);
+}
+
+.task-dialog::backdrop {
+  background: rgba(24, 40, 37, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+.task-dialog-close {
+  position: sticky;
+  top: 14px;
+  z-index: 2;
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 14px 14px -48px 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.task-dialog-body {
+  padding: 36px clamp(20px, 5vw, 42px);
+}
+
+.task-dialog h2 {
+  margin: 6px 0 10px;
+  padding-right: 40px;
+  font: 700 clamp(27px, 5vw, 38px)/1.35 var(--serif);
+}
+
+.task-dialog-lead {
+  margin: 0 0 22px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.task-sheet {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.task-sheet h3 {
+  margin: 0 0 8px;
+  font: 700 18px/1.4 var(--serif);
+}
+
+.task-sheet ul {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.task-formula {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--green-deep);
+  font: 600 11px/1.75 var(--serif);
+}
+
+.task-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.task-dialog-actions button,
+.task-dialog-actions a {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.task-dialog-actions .task-primary {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.task-save-note {
+  margin: 14px 0 0;
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.diag-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 9px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.diag-bar {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--paper-deep);
+}
+
+.diag-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--green);
+  transition: width 180ms ease;
+}
+
+.diag-question {
+  margin: 22px 0 16px;
+  font: 700 23px/1.55 var(--serif);
+}
+
+.diag-options {
+  display: grid;
+  gap: 7px;
+}
+
+.diag-option {
+  display: grid;
+  grid-template-columns: 27px 1fr;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.diag-option b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 8px;
+}
+
+.diag-option.selected {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.diag-option.correct {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.diag-option.wrong {
+  border-color: var(--orange);
+  background: var(--orange-pale);
+}
+
+.diag-feedback {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.task-review-input {
+  width: 100%;
+  min-height: 100px;
+  margin-top: 12px;
+  padding: 12px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--white);
+  color: var(--ink);
 }
 
 .today-output {
@@ -1205,6 +1450,35 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(260px, 0.65fr);
   gap: 22px;
+}
+
+.practice-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: -14px 0 18px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+}
+
+.practice-filter[hidden] {
+  display: none;
+}
+
+.practice-filter button {
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--yellow);
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .question-card {
@@ -2008,6 +2282,20 @@ footer a {
     justify-content: space-between;
   }
 
+  .task-dialog {
+    width: calc(100vw - 16px);
+    max-height: 92vh;
+    border-radius: 18px;
+  }
+
+  .task-dialog-body {
+    padding: 28px 18px;
+  }
+
+  .task-dialog-actions > * {
+    flex: 1 1 140px;
+  }
+
   .today-card {
     grid-template-columns: 1fr;
   }
@@ -2214,6 +2502,11 @@ footer a {
     <a href="#mistakes"><span>错</span><small>错题</small></a>
   </nav>
 
+  <dialog class="task-dialog" id="taskDialog" aria-labelledby="taskDialogTitle">
+    <button class="task-dialog-close" id="closeTaskDialog" type="button" aria-label="关闭任务">×</button>
+    <div id="taskDialogContent"></div>
+  </dialog>
+
   <main id="top">
     <section class="hero section-shell">
       <div class="hero-copy reveal">
@@ -2388,13 +2681,17 @@ footer a {
     <section class="section-shell practice-section" id="practice">
       <div class="section-heading light-heading">
         <div>
-          <span class="eyebrow">QUICK DRILL</span>
-          <h2>20 题快检</h2>
+          <span class="eyebrow">CHAPTER DRILL</span>
+          <h2>章节题库</h2>
         </div>
         <div class="drill-stat">
           <strong id="drillPosition">01 / 20</strong>
           <span id="drillStatus">还没作答</span>
         </div>
+      </div>
+      <div class="practice-filter" id="practiceFilter" hidden>
+        <span id="practiceFilterLabel"></span>
+        <button id="clearPracticeFilter" type="button">查看全部题</button>
       </div>
       <div class="practice-layout">
         <article class="question-card">
@@ -2521,7 +2818,7 @@ footer a {
   <footer>
     <div>
       <strong>离散数学 · 期末冲刺</strong>
-      <p>依据课堂投屏整理，共 41 页。覆盖范围以老师最终通知为准。</p>
+      <p>依据课堂投屏整理，共 41 页；知识点结合 Oscar Levin《Discrete Mathematics: An Open Introduction, 4th Edition》核对。覆盖范围以老师最终通知为准。</p>
     </div>
     <a href="#top">回到顶部 ↑</a>
   </footer>
@@ -2538,7 +2835,12 @@ const defaultState = {
   mistakes: [],
   drill: {
     answers: {},
+    drafts: {},
     current: 0
+  },
+  diagnostic: {
+    selections: {},
+    checked: {}
   }
 };
 
@@ -2998,6 +3300,273 @@ const questions = [
   }
 ];
 
+questions.push(
+  {
+    topic: "谓词逻辑",
+    type: "量词",
+    q: "“所有学生都通过了考试”最常见的符号化形式是？",
+    options: ["∀x(S(x)∧P(x))", "∀x(S(x)→P(x))", "∃x(S(x)∧P(x))", "∃x(S(x)→P(x))"],
+    answer: 1,
+    explain: "全称量词通常与蕴涵搭配：若 x 是学生，则 x 通过了考试。"
+  },
+  {
+    topic: "谓词逻辑",
+    type: "量词否定",
+    q: "¬∀xP(x) 与哪个式子等价？",
+    options: ["∀x¬P(x)", "∃xP(x)", "∃x¬P(x)", "¬∃xP(x)"],
+    answer: 2,
+    explain: "量词否定时量词翻转、谓词取否：¬∀xP(x)≡∃x¬P(x)。"
+  },
+  {
+    topic: "谓词逻辑",
+    type: "符号化",
+    q: "“存在一个既是学生又通过考试的人”应符号化为？",
+    options: ["∃x(S(x)→P(x))", "∀x(S(x)∧P(x))", "∃x(S(x)∧P(x))", "∀x(S(x)→P(x))"],
+    answer: 2,
+    explain: "存在量词配合取，断言确实存在一个同时满足两个性质的对象。"
+  },
+  {
+    topic: "谓词逻辑",
+    type: "辖域",
+    q: "量词后没有括号时，量词的辖域通常是？",
+    options: ["整个公式", "与量词邻接的子公式", "只有变量本身", "任意选一部分"],
+    answer: 1,
+    explain: "量词后无括号时，与量词邻接的子公式为其辖域。"
+  },
+  {
+    topic: "集合",
+    type: "集合运算",
+    q: "A−B 中的元素满足什么条件？",
+    options: ["属于 A 或属于 B", "同时属于 A 和 B", "属于 A 且不属于 B", "属于 B 且不属于 A"],
+    answer: 2,
+    explain: "差集 A−B 只保留 A 中不属于 B 的元素，即 A∩Bᶜ。"
+  },
+  {
+    topic: "集合",
+    type: "幂集",
+    q: "含 3 个元素的集合有多少个子集？",
+    options: ["3", "6", "8", "9"],
+    answer: 2,
+    explain: "每个元素有选或不选两种可能，因此共有 2³=8 个子集。"
+  },
+  {
+    topic: "集合",
+    type: "集合恒等式",
+    q: "下列哪个式子正确？",
+    options: ["(A∪B)ᶜ=Aᶜ∪Bᶜ", "(A∩B)ᶜ=Aᶜ∪Bᶜ", "A−B=B−A", "A∪∅=∅"],
+    answer: 1,
+    explain: "集合的德摩根律：并集的补等于补集的交，交集的补等于补集的并。"
+  },
+  {
+    topic: "集合",
+    type: "子集",
+    q: "空集 ∅ 与任意集合 A 的关系是？",
+    options: ["∅∈A 对任意 A 成立", "∅⊆A 对任意 A 成立", "A⊆∅ 对任意 A 成立", "二者不能比较"],
+    answer: 1,
+    explain: "空集是任何集合的子集；但空集不一定是任意集合的元素。"
+  },
+  {
+    topic: "关系性质",
+    type: "自反",
+    q: "集合 A 上的关系 R 自反，意味着？",
+    options: ["存在一个 (x,x)∈R", "所有 (x,x)∈R", "没有 (x,x)∈R", "任意 (x,y) 都有 (y,x)"],
+    answer: 1,
+    explain: "自反性要求对 A 中每一个 x，都有 (x,x)∈R，不能只存在一个自环。"
+  },
+  {
+    topic: "关系性质",
+    type: "对称",
+    q: "关系矩阵对称表示关系具有什么性质？",
+    options: ["自反性", "对称性", "反对称性", "传递性"],
+    answer: 1,
+    explain: "若 (x,y)∈R 则 (y,x)∈R，关系矩阵关于主对角线对称。"
+  },
+  {
+    topic: "关系性质",
+    type: "反对称",
+    q: "反对称性的反例是？",
+    options: ["找到 (x,x)∈R", "找到 x≠y 且 (x,y)、(y,x) 都在 R 中", "找到 (x,y)∈R 但没有 (y,x)", "没有两步路径"],
+    answer: 1,
+    explain: "反对称性允许 x=y 的情况；但不同元素之间不能同时双向相关。"
+  },
+  {
+    topic: "关系性质",
+    type: "传递",
+    q: "若 (1,2)、(2,3)∈R 而 (1,3)∉R，则？",
+    options: ["R 一定自反", "R 一定对称", "R 不传递", "R 是等价关系"],
+    answer: 2,
+    explain: "存在两步路径 1→2→3 却缺少直接关系 1→3，直接违反传递性。"
+  },
+  {
+    topic: "关系性质",
+    type: "等价关系",
+    q: "等价关系会自然产生什么结构？",
+    options: ["一棵树", "一个划分", "一个完全图", "一个函数"],
+    answer: 1,
+    explain: "等价类互不相交且并集为全集，因此等价关系对应集合的一个划分。"
+  },
+  {
+    topic: "偏序关系",
+    type: "Hasse 图",
+    q: "画 Hasse 图时，哪一类边应当删除？",
+    options: ["所有覆盖关系边", "由传递性可推出的边", "不同层之间的边", "连接极大元的边"],
+    answer: 1,
+    explain: "Hasse 图只保留覆盖关系，自环、箭头和可由传递性推出的边都删除。"
+  },
+  {
+    topic: "偏序关系",
+    type: "特殊元素",
+    q: "集合中存在多个极大元时，是否一定存在最大元？",
+    options: ["一定存在", "一定不存在", "不一定；最大元要求能大于或等于所有元素", "与偏序无关"],
+    answer: 2,
+    explain: "极大元只要求不存在比它更大的元素；多个极大元时通常没有最大元。"
+  },
+  {
+    topic: "偏序关系",
+    type: "上下界",
+    q: "上确界是？",
+    options: ["所有下界中的最大元", "所有上界中的最小元", "集合中的最大元", "任一极大元"],
+    answer: 1,
+    explain: "上确界是最小上界，即上界集合中的最小元。"
+  },
+  {
+    topic: "函数",
+    type: "单射",
+    q: "证明 f:A→B 是单射，通常从哪一步开始？",
+    options: ["任取 y∈B 解 x", "设 f(x₁)=f(x₂)，推出 x₁=x₂", "证明 A、B 元素数相等", "画函数图像"],
+    answer: 1,
+    explain: "单射要求不同原像不会映射到同一个像，因此设两个像相等反推原像相等。"
+  },
+  {
+    topic: "函数",
+    type: "满射",
+    q: "证明 f:A→B 是满射，需要说明？",
+    options: ["A 中每个元素都有像", "任意 y∈B 都有 x∈A 使 f(x)=y", "没有两个元素有相同像", "A、B 都是有限集"],
+    answer: 1,
+    explain: "满射要求陪域 B 中每个元素都能被至少一个定义域元素映射到。"
+  },
+  {
+    topic: "图论基础",
+    type: "握手定理",
+    q: "无向图所有顶点度数之和等于？",
+    options: ["顶点数", "边数", "边数的 2 倍", "奇度点数量"],
+    answer: 2,
+    explain: "每条边有两个端点，各贡献 1 度，因此 Σd(v)=2m。"
+  },
+  {
+    topic: "图论基础",
+    type: "完全图",
+    q: "n 阶完全图 Kₙ 有多少条边？",
+    options: ["n−1", "n", "n(n−1)/2", "n²"],
+    answer: 2,
+    explain: "任意两个不同顶点之间都有一条边，共 C(n,2)=n(n−1)/2 条。"
+  },
+  {
+    topic: "图论基础",
+    type: "图同构",
+    q: "判断两个图是否同构时，下面哪项必须保持一致？",
+    options: ["顶点名称", "顶点度数分布", "画图位置", "边的长短"],
+    answer: 1,
+    explain: "同构保持邻接结构和度数分布；顶点名称、画法和边长不影响同构。"
+  },
+  {
+    topic: "欧拉图",
+    type: "欧拉通路",
+    q: "非空连通无向图存在欧拉通路的条件是？",
+    options: ["没有奇度点", "恰有 0 个或 2 个奇度点", "至少 3 个奇度点", "有一个奇圈"],
+    answer: 1,
+    explain: "0 个奇度点时可回到起点；恰有 2 个奇度点时可从其中一个奇度点出发到另一个。"
+  },
+  {
+    topic: "欧拉图",
+    type: "欧拉图",
+    q: "下列哪项是连通无向图成为欧拉图的充要条件？",
+    options: ["无奇圈", "无奇度点", "有哈密顿回路", "边数等于顶点数"],
+    answer: 1,
+    explain: "欧拉图要求能经过每条边一次并回到起点，连通且所有顶点度数为偶数。"
+  },
+  {
+    topic: "二部图",
+    type: "二部图",
+    q: "无向图是二部图的充要条件是？",
+    options: ["没有偶圈", "没有奇圈", "所有度数为偶数", "没有叶子"],
+    answer: 1,
+    explain: "二部图的顶点可分成两个不相交部分；存在奇圈时无法二着色。"
+  },
+  {
+    topic: "树",
+    type: "树",
+    q: "含 n 个顶点的树有多少条边？",
+    options: ["n", "n−1", "2n", "n+1"],
+    answer: 1,
+    explain: "树连通且无回路，n 个顶点时边数恒为 n−1。"
+  },
+  {
+    topic: "二叉树遍历",
+    type: "遍历",
+    q: "中序遍历的访问顺序是？",
+    options: ["根、左、右", "左、根、右", "左、右、根", "右、根、左"],
+    answer: 1,
+    explain: "先序根左右，中序左根右，后序左右根。"
+  },
+  {
+    topic: "二叉树遍历",
+    type: "遍历",
+    q: "后序遍历最后访问的是？",
+    options: ["根", "最左叶子", "最右叶子", "任意叶子"],
+    answer: 0,
+    explain: "后序按“左子树、右子树、根”访问，因此根最后出现。"
+  },
+  {
+    topic: "Huffman",
+    type: "Huffman",
+    q: "Huffman 算法每一步应合并哪两个结点？",
+    options: ["权值最大的两个", "权值最小的两个", "层数最深的两个", "任意两个叶子"],
+    answer: 1,
+    explain: "每次选择当前权值最小的两个结点合并，新结点权值为二者之和。"
+  },
+  {
+    topic: "Huffman",
+    type: "编码",
+    q: "Huffman 编码为什么可以直接解码？",
+    options: ["编码长度都相同", "它是前缀码", "每个字符只用一个比特", "它按字母顺序编码"],
+    answer: 1,
+    explain: "任一编码都不是另一编码的前缀，所以接收端无需分隔符也能确定字符边界。"
+  },
+  {
+    topic: "逆波兰式",
+    type: "表达式",
+    q: "逆波兰表达式求值时通常？",
+    options: ["从右向左，遇到运算符算后两个数", "从左向右，遇到运算符算前两个数", "先看括号", "按字母顺序"],
+    answer: 1,
+    explain: "逆波兰式从左向右扫描，遇到运算符就取前面两个操作数计算。"
+  },
+  {
+    topic: "最小生成树",
+    type: "Kruskal",
+    q: "Kruskal 算法选择边时最关键的约束是？",
+    options: ["必须连接最小度顶点", "新边不能形成回路", "必须从固定顶点出发", "每次选最长边"],
+    answer: 1,
+    explain: "按权从小到大选边，同时跳过会形成回路的边，直到得到 n−1 条边。"
+  },
+  {
+    topic: "最小生成树",
+    type: "Prim",
+    q: "Prim 算法每次选择什么边？",
+    options: ["全图最短边", "连接已选顶点与未选顶点的最小权边", "任意不形成回路的边", "最长边"],
+    answer: 1,
+    explain: "Prim 维护一棵逐步扩大的树，每次选跨越“树内—树外”的最小权边。"
+  },
+  {
+    topic: "最小生成树",
+    type: "性质",
+    q: "含 n 个顶点的连通图，其最小生成树有多少条边？",
+    options: ["n", "n−1", "2n", "与权值有关"],
+    answer: 1,
+    explain: "任何树都有 n−1 条边，最小生成树也是树。"
+  }
+);
+
 const flashcards = [
   {
     topic: "命题逻辑",
@@ -3076,11 +3645,94 @@ const formulas = [
   ["12", "Huffman / MST", "Huffman 合并最小两权；Kruskal 排序避环；Prim 向外扩展", "算法题过程、编码、生成树"]
 ];
 
+const diagnosticQuestions = [
+  {
+    q: "下面哪一句是命题？",
+    options: ["请把书合上。", "x + 2 = 5。", "北京是中国首都。", "你今天累吗？"],
+    answer: 2,
+    explain: "它是陈述句，并且真值唯一；感叹句、祈使句、疑问句，以及含未确定变量的句子都不是命题。"
+  },
+  {
+    q: "“明天可能下雨”是否可以作为本课程中的命题？",
+    options: ["可以，因为是陈述句", "不可以，因为真值不唯一确定", "可以，因为可能是真的", "不可以，因为不是句子"],
+    answer: 1,
+    explain: "“可能”使真值不唯一确定。命题要求当前可以判断唯一的真或假。"
+  },
+  {
+    q: "p∧q 在什么情况下为真？",
+    options: ["p、q 至少一个真", "p、q 都真", "p 真 q 假", "p、q 都假"],
+    answer: 1,
+    explain: "合取 p∧q 只有在两个合取项都为真时才为真。"
+  },
+  {
+    q: "p∨q 在什么情况下为假？",
+    options: ["p、q 都真", "p、q 至少一个真", "p、q 都假", "p 假 q 真"],
+    answer: 2,
+    explain: "析取 p∨q 至少一个为真时即为真，因此只有 p、q 都假时才为假。"
+  },
+  {
+    q: "p→q 在什么情况下为假？",
+    options: ["p 真、q 真", "p 真、q 假", "p 假、q 真", "p 假、q 假"],
+    answer: 1,
+    explain: "条件命题只在前件真、后件假时为假。"
+  },
+  {
+    q: "“只要 p 就 q”应符号化为？",
+    options: ["p∧q", "p∨q", "p→q", "q→p"],
+    answer: 2,
+    explain: "“只要 p 就 q”表示 p 是 q 的充分条件，因此是 p→q。"
+  },
+  {
+    q: "“只有 p 才 q”应符号化为？",
+    options: ["p→q", "q→p", "p↔q", "¬p→q"],
+    answer: 1,
+    explain: "“只有 p 才 q”表示 p 是 q 的必要条件，即 q→p，不要和“只要 p 就 q”混淆。"
+  },
+  {
+    q: "¬(p∧q) 与下面哪个式子等价？",
+    options: ["¬p∧¬q", "¬p∨¬q", "p∨q", "p→q"],
+    answer: 1,
+    explain: "德摩根律：否定合取时，合取变析取，并分别否定两个原子命题。"
+  },
+  {
+    q: "p→q 与下面哪个式子等价？",
+    options: ["¬p∨q", "p∨¬q", "¬p∧q", "q→p"],
+    answer: 0,
+    explain: "蕴涵等值式：p→q≡¬p∨q。"
+  },
+  {
+    q: "p↔q 在什么情况下为真？",
+    options: ["两者都真", "至少一个真", "两者真值相同", "两者真值不同"],
+    answer: 2,
+    explain: "等价命题 p↔q 在 p、q 同真或同假时为真。"
+  }
+];
+
+const dayResources = [
+  { knowledge: 0, practiceTopics: ["命题判断", "命题逻辑", "等值式", "推理证明"] },
+  { knowledge: 0, practiceTopics: ["命题逻辑", "等值式"] },
+  { knowledge: 0, practiceTopics: ["等值式", "推理证明"] },
+  { knowledge: 1, practiceTopics: ["谓词逻辑"] },
+  { knowledge: 2, practiceTopics: ["集合"] },
+  { knowledge: 3, practiceTopics: ["关系性质", "关系"] },
+  { knowledge: 4, practiceTopics: ["偏序关系", "函数"] },
+  { knowledge: 0, practiceTopics: ["命题判断", "谓词逻辑", "集合", "关系性质"] },
+  { knowledge: 5, practiceTopics: ["图论基础", "欧拉图", "二部图"] },
+  { knowledge: 5, practiceTopics: ["欧拉图", "二部图", "树"] },
+  { knowledge: 5, practiceTopics: ["二叉树遍历", "逆波兰式", "Huffman"] },
+  { knowledge: 5, practiceTopics: ["最小生成树"] },
+  { knowledge: 5, practiceTopics: [] },
+  { knowledge: 0, practiceTopics: [] }
+];
+
 let state = loadState();
 let currentPhase = "all";
 let currentQuestion = clampIndex(state.drill.current, questions.length);
 let selectedAnswer = null;
 let drillChecked = state.drill.answers[currentQuestion] !== undefined;
+let drillFilter = null;
+let activeTaskIndex = 0;
+let diagnosticIndex = 0;
 let currentCard = 0;
 let cardFlipped = false;
 let timerSeconds = 25 * 60;
@@ -3097,7 +3749,18 @@ function loadState() {
       cards: { ...defaultState.cards, ...(saved?.cards || {}) },
       examChecks: { ...defaultState.examChecks, ...(saved?.examChecks || {}) },
       mistakes: Array.isArray(saved?.mistakes) ? saved.mistakes : [],
-      drill: { ...defaultState.drill, ...(saved?.drill || {}) }
+      drill: {
+        ...defaultState.drill,
+        ...(saved?.drill || {}),
+        answers: { ...(saved?.drill?.answers || {}) },
+        drafts: { ...(saved?.drill?.drafts || {}) }
+      },
+      diagnostic: {
+        ...defaultState.diagnostic,
+        ...(saved?.diagnostic || {}),
+        selections: { ...(saved?.diagnostic?.selections || {}) },
+        checked: { ...(saved?.diagnostic?.checked || {}) }
+      }
     };
   } catch {
     return structuredClone(defaultState);
@@ -3201,11 +3864,16 @@ function renderToday() {
   taskList.innerHTML = day.tasks.map(([task, minutes], taskIndex) => {
     const key = `task-${index}-${taskIndex}`;
     return `
-      <label class="task-item">
-        <input type="checkbox" data-task-key="${key}" ${state.tasks[key] ? "checked" : ""}>
-        <span>${task}</span>
-        <small>${minutes}</small>
-      </label>
+      <div class="task-item">
+        <label class="task-check" title="手动标记完成">
+          <input type="checkbox" data-task-key="${key}" ${state.tasks[key] ? "checked" : ""} aria-label="${task}已完成">
+        </label>
+        <button class="task-open" type="button" data-open-task="${taskIndex}" aria-label="打开任务：${task}">
+          <span>${task}</span>
+          <small>${minutes}</small>
+          <i>→</i>
+        </button>
+      </div>
     `;
   }).join("");
 
@@ -3217,10 +3885,292 @@ function renderToday() {
     });
   });
 
+  taskList.querySelectorAll("[data-open-task]").forEach((button) => {
+    button.addEventListener("click", () => {
+      openTodayTask(Number(button.dataset.openTask));
+    });
+  });
+
   document.getElementById("nextFocusTitle").textContent = day.tasks[0][0];
   document.getElementById("nextFocusText").textContent = day.goal;
   document.getElementById("nextFocusTime").textContent = day.duration;
   document.getElementById("nextFocusPriority").textContent = day.priority;
+}
+
+function markTaskComplete(dayIndex, taskIndex, completed = true) {
+  state.tasks[`task-${dayIndex}-${taskIndex}`] = completed;
+  saveState();
+  renderToday();
+  renderPlan();
+  renderStats();
+}
+
+function closeTaskDialog() {
+  const dialog = document.getElementById("taskDialog");
+  if (dialog.open) dialog.close();
+}
+
+function showTaskDialog(content) {
+  const dialog = document.getElementById("taskDialog");
+  document.getElementById("taskDialogContent").innerHTML =
+    `<div class="task-dialog-body">${content}</div>`;
+  if (!dialog.open) dialog.showModal();
+}
+
+function openTodayTask(taskIndex) {
+  activeTaskIndex = taskIndex;
+  const dayIndex = getTodayPlanIndex();
+  if (dayIndex === 0 && taskIndex === 0) {
+    openDiagnostic();
+    return;
+  }
+  if (dayIndex === 0 && taskIndex === 1) {
+    openDefinitionLesson();
+    return;
+  }
+  if (dayIndex === 0 && taskIndex === 2) {
+    openConnectivesLesson();
+    return;
+  }
+  if (dayIndex === 0 && taskIndex === 3) {
+    openMistakeReviewTask();
+    return;
+  }
+  openStudyTask(dayIndex, taskIndex);
+}
+
+function openDefinitionLesson() {
+  showTaskDialog(`
+    <span class="eyebrow">TODAY · 命题定义</span>
+    <h2 id="taskDialogTitle">命题定义 + 反例</h2>
+    <p class="task-dialog-lead">命题是“可以判断唯一真假的陈述句”。先判断句子类型，再看真值是否唯一。</p>
+    <div class="task-sheet">
+      <h3>哪些不是命题？</h3>
+      <ul>
+        <li>感叹句：这门课真难啊！</li>
+        <li>祈使句：请把作业交上来。</li>
+        <li>疑问句：明天会考试吗？</li>
+        <li>含未确定变量：x + 2 = 5。</li>
+        <li>真值无法判断：这句话是假的。</li>
+      </ul>
+      <div class="task-formula">判断题先问两句：① 它是陈述句吗？② 它现在有唯一真值吗？</div>
+    </div>
+    <div class="task-dialog-actions">
+      <button class="task-primary" type="button" data-complete-task="${getTodayPlanIndex()}:1">我看懂了，完成本项</button>
+      <button type="button" data-open-practice="${getTodayPlanIndex()}">去做命题题</button>
+    </div>
+    <p class="task-save-note">点击完成后会自动保存。</p>
+  `);
+  bindTaskDialogActions();
+}
+
+function openConnectivesLesson() {
+  showTaskDialog(`
+    <span class="eyebrow">TODAY · 五种联结词</span>
+    <h2 id="taskDialogTitle">五种联结词辨析</h2>
+    <p class="task-dialog-lead">先记真值条件，再记自然语言中的常见表达。</p>
+    <div class="task-sheet">
+      <h3>一句话规则</h3>
+      <ul>
+        <li><strong>¬p</strong>：取反。</li>
+        <li><strong>p∧q</strong>：两者都真才真。</li>
+        <li><strong>p∨q</strong>：至少一个真就真。</li>
+        <li><strong>p→q</strong>：只在 p 真、q 假时为假。</li>
+        <li><strong>p↔q</strong>：两者真值相同时为真。</li>
+      </ul>
+      <div class="task-formula">“只要 p 就 q”＝p→q；“只有 p 才 q”＝q→p。</div>
+    </div>
+    <div class="task-dialog-actions">
+      <button class="task-primary" type="button" data-complete-task="${getTodayPlanIndex()}:2">我分清了，完成本项</button>
+      <button type="button" data-open-practice="${getTodayPlanIndex()}">做对应题</button>
+    </div>
+    <p class="task-save-note">点击完成后会自动保存。</p>
+  `);
+  bindTaskDialogActions();
+}
+
+function openMistakeReviewTask() {
+  showTaskDialog(`
+    <span class="eyebrow">TODAY · 错题复盘</span>
+    <h2 id="taskDialogTitle">错题复述一遍</h2>
+    <p class="task-dialog-lead">不要只抄答案。写下“我错在哪个判断或公式”，完成后会自动记入错题本。</p>
+    <div class="task-sheet">
+      <h3>示例</h3>
+      <ul>
+        <li>把“只有 p 才 q”写成了 p→q，正确应为 q→p。</li>
+        <li>判断蕴涵时忘了只有“前件真、后件假”才为假。</li>
+      </ul>
+      <textarea class="task-review-input" id="taskReviewText" placeholder="今天最容易混淆的是……"></textarea>
+    </div>
+    <div class="task-dialog-actions">
+      <button class="task-primary" type="button" data-save-review="${getTodayPlanIndex()}:3">保存并完成本项</button>
+      <button type="button" data-open-mistakes>直接打开错题本</button>
+    </div>
+    <p class="task-save-note">输入内容会保存在当前浏览器中。</p>
+  `);
+  bindTaskDialogActions();
+}
+
+function openStudyTask(dayIndex, taskIndex) {
+  const day = planDays[dayIndex];
+  const resource = dayResources[dayIndex] || dayResources[0];
+  const topic = knowledgeTopics[resource.knowledge];
+  showTaskDialog(`
+    <span class="eyebrow">${day.phase === "graph" ? "图论任务" : day.phase === "sprint" ? "冲刺任务" : "基础任务"} · 第 ${taskIndex + 1} 项</span>
+    <h2 id="taskDialogTitle">${day.tasks[taskIndex][0]}</h2>
+    <p class="task-dialog-lead">${day.goal}</p>
+    <div class="task-sheet">
+      <h3>对应章节：${topic.title}</h3>
+      <p class="task-dialog-lead">${topic.summary}</p>
+      <ul>${topic.checks.map((check) => `<li>${check}</li>`).join("")}</ul>
+      <div class="task-formula">${topic.formula}</div>
+    </div>
+    <div class="task-dialog-actions">
+      <button class="task-primary" type="button" data-complete-task="${dayIndex}:${taskIndex}">完成本任务</button>
+      <button type="button" data-open-knowledge="${resource.knowledge}">打开对应知识点</button>
+      <button type="button" data-open-practice="${dayIndex}">做对应章节题</button>
+    </div>
+    <p class="task-save-note">完成状态和答题选择会即时保存。</p>
+  `);
+  bindTaskDialogActions();
+}
+
+function bindTaskDialogActions() {
+  const content = document.getElementById("taskDialogContent");
+  content.querySelectorAll("[data-complete-task]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const [dayIndex, taskIndex] = button.dataset.completeTask.split(":").map(Number);
+      markTaskComplete(dayIndex, taskIndex, true);
+      closeTaskDialog();
+    });
+  });
+  content.querySelectorAll("[data-open-knowledge]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const index = Number(button.dataset.openKnowledge);
+      closeTaskDialog();
+      const card = document.querySelectorAll(".topic-card")[index];
+      if (card) {
+        card.open = true;
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  });
+  content.querySelectorAll("[data-open-practice]").forEach((button) => {
+    button.addEventListener("click", () => {
+      openPracticeForDay(Number(button.dataset.openPractice));
+    });
+  });
+  content.querySelectorAll("[data-open-mistakes]").forEach((button) => {
+    button.addEventListener("click", () => {
+      closeTaskDialog();
+      document.getElementById("mistakes").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+  const reviewButton = content.querySelector("[data-save-review]");
+  if (reviewButton) {
+    reviewButton.addEventListener("click", () => {
+      const text = document.getElementById("taskReviewText").value.trim();
+      if (!text) {
+        document.getElementById("taskReviewText").focus();
+        return;
+      }
+      addMistake(text, true);
+      const [dayIndex, taskIndex] = reviewButton.dataset.saveReview.split(":").map(Number);
+      markTaskComplete(dayIndex, taskIndex, true);
+      closeTaskDialog();
+      document.getElementById("mistakes").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+}
+
+function openPracticeForDay(dayIndex) {
+  const resource = dayResources[dayIndex] || dayResources[0];
+  const topics = resource.practiceTopics;
+  const topicTitle = knowledgeTopics[resource.knowledge].title;
+  drillFilter = topics.length ? { topics, label: topicTitle } : null;
+  const visibleIndexes = getVisibleQuestionIndexes();
+  const index = visibleIndexes[0] ?? 0;
+  currentQuestion = index >= 0 ? index : 0;
+  state.drill.current = currentQuestion;
+  saveState();
+  renderDrill();
+  closeTaskDialog();
+  document.getElementById("practice").scrollIntoView({ behavior: "smooth" });
+}
+
+function openDiagnostic() {
+  diagnosticIndex = diagnosticQuestions.findIndex((_, index) => !state.diagnostic.checked[index]);
+  if (diagnosticIndex < 0) diagnosticIndex = 0;
+  renderDiagnostic();
+}
+
+function renderDiagnostic() {
+  const question = diagnosticQuestions[diagnosticIndex];
+  const selected = state.diagnostic.selections[diagnosticIndex];
+  const checked = state.diagnostic.checked[diagnosticIndex] === true;
+  const checkedCount = Object.keys(state.diagnostic.checked).length;
+  showTaskDialog(`
+    <div class="diag-top">
+      <span>命题诊断 · 第 ${diagnosticIndex + 1} / ${diagnosticQuestions.length} 题</span>
+      <span>已完成 ${checkedCount} 题</span>
+    </div>
+    <div class="diag-bar"><i style="width:${checkedCount * 10}%"></i></div>
+    <h2 class="diag-question" id="taskDialogTitle">${question.q}</h2>
+    <div class="diag-options">
+      ${question.options.map((option, index) => {
+        const classes = [
+          selected === index ? "selected" : "",
+          checked && index === question.answer ? "correct" : "",
+          checked && selected === index && index !== question.answer ? "wrong" : ""
+        ].filter(Boolean).join(" ");
+        return `<button class="diag-option ${classes}" type="button" data-diag-option="${index}" ${checked ? "disabled" : ""}><b>${String.fromCharCode(65 + index)}</b><span>${option}</span></button>`;
+      }).join("")}
+    </div>
+    <div class="diag-feedback" ${checked ? "" : "hidden"}>${checked ? `<strong>${selected === question.answer ? "答对了。" : "这题要再看。"}</strong> ${question.explain}` : ""}</div>
+    <div class="task-dialog-actions">
+      <button class="task-primary" type="button" id="diagnosticCheck" ${checked || selected === undefined ? "disabled" : ""}>检查答案</button>
+      <button type="button" id="diagnosticNext" ${checked ? "" : "disabled"}>${diagnosticIndex === diagnosticQuestions.length - 1 ? "查看结果" : "下一题"}</button>
+    </div>
+    <p class="task-save-note">每次选择都会立即保存；退出后可从这里继续。</p>
+  `);
+
+  document.querySelectorAll("[data-diag-option]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.diagnostic.selections[diagnosticIndex] = Number(button.dataset.diagOption);
+      saveState();
+      renderDiagnostic();
+    });
+  });
+  document.getElementById("diagnosticCheck").addEventListener("click", () => {
+    state.diagnostic.checked[diagnosticIndex] = true;
+    saveState();
+    if (Object.keys(state.diagnostic.checked).length === diagnosticQuestions.length) {
+      markTaskComplete(0, 0, true);
+    }
+    renderDiagnostic();
+  });
+  document.getElementById("diagnosticNext").addEventListener("click", () => {
+    const next = diagnosticQuestions.findIndex((_, index) => !state.diagnostic.checked[index]);
+    if (next < 0) {
+      const correct = diagnosticQuestions.filter((question, index) => {
+        return state.diagnostic.selections[index] === question.answer;
+      }).length;
+      showTaskDialog(`
+        <span class="eyebrow">DIAGNOSTIC COMPLETE</span>
+        <h2 id="taskDialogTitle">10 题诊断完成</h2>
+        <p class="task-dialog-lead">你答对了 <strong>${correct} / 10</strong> 题。任务已完成并自动保存。</p>
+        <div class="task-sheet">
+          <h3>接下来先补什么？</h3>
+          <p class="task-dialog-lead">${correct >= 8 ? "基础不错，继续完成命题定义和五种联结词两项。" : "先回到“命题定义 + 反例”和“五种联结词辨析”，再做一次诊断。"}</p>
+        </div>
+        <div class="task-dialog-actions"><button class="task-primary" type="button" data-close-task>回到今日任务</button></div>
+      `);
+      document.querySelector("[data-close-task]").addEventListener("click", closeTaskDialog);
+      return;
+    }
+    diagnosticIndex = next;
+    renderDiagnostic();
+  });
 }
 
 function renderPlan() {
@@ -3283,15 +4233,44 @@ function renderKnowledge() {
   `).join("");
 }
 
+function getVisibleQuestionIndexes() {
+  if (!drillFilter || !drillFilter.topics.length) {
+    return questions.map((_, index) => index);
+  }
+  return questions
+    .map((question, index) => ({ question, index }))
+    .filter(({ question }) => drillFilter.topics.includes(question.topic))
+    .map(({ index }) => index);
+}
+
+function renderPracticeFilter() {
+  const bar = document.getElementById("practiceFilter");
+  if (!drillFilter) {
+    bar.hidden = true;
+    return;
+  }
+  bar.hidden = false;
+  document.getElementById("practiceFilterLabel").textContent =
+    `当前只练：${drillFilter.label} · ${getVisibleQuestionIndexes().length} 题`;
+}
+
 function renderDrill() {
+  const visibleIndexes = getVisibleQuestionIndexes();
+  if (!visibleIndexes.includes(currentQuestion)) {
+    currentQuestion = visibleIndexes[0] ?? 0;
+    state.drill.current = currentQuestion;
+    saveState();
+  }
   const question = questions[currentQuestion];
-  selectedAnswer = state.drill.answers[currentQuestion] ?? null;
-  drillChecked = selectedAnswer !== null;
+  selectedAnswer = state.drill.answers[currentQuestion] ?? state.drill.drafts[currentQuestion] ?? null;
+  drillChecked = state.drill.answers[currentQuestion] !== undefined;
+  const visiblePosition = visibleIndexes.indexOf(currentQuestion);
   document.getElementById("questionTopic").textContent = question.topic;
   document.getElementById("questionCount").textContent = question.type;
   document.getElementById("questionText").textContent = question.q;
   document.getElementById("drillPosition").textContent =
-    `${String(currentQuestion + 1).padStart(2, "0")} / ${String(questions.length).padStart(2, "0")}`;
+    `${String(visiblePosition + 1).padStart(2, "0")} / ${String(visibleIndexes.length).padStart(2, "0")}`;
+  renderPracticeFilter();
 
   const answerList = document.getElementById("answerList");
   answerList.innerHTML = question.options.map((option, index) => `
@@ -3305,6 +4284,9 @@ function renderDrill() {
     button.addEventListener("click", () => {
       if (drillChecked) return;
       selectedAnswer = Number(button.dataset.answer);
+      state.drill.drafts[currentQuestion] = selectedAnswer;
+      state.drill.current = currentQuestion;
+      saveState();
       answerList.querySelectorAll(".answer-option").forEach((item) => item.classList.remove("selected"));
       button.classList.add("selected");
     });
@@ -3312,7 +4294,8 @@ function renderDrill() {
 
   document.getElementById("checkAnswer").disabled = drillChecked;
   document.getElementById("nextQuestion").disabled = !drillChecked;
-  document.getElementById("nextQuestion").textContent = currentQuestion === questions.length - 1 ? "重新开始" : "下一题";
+  document.getElementById("nextQuestion").textContent =
+    visiblePosition === visibleIndexes.length - 1 ? "重新开始本章" : "下一题";
 
   const feedback = document.getElementById("answerFeedback");
   feedback.hidden = !drillChecked;
@@ -3346,6 +4329,7 @@ function checkAnswer() {
     return;
   }
   state.drill.answers[currentQuestion] = selectedAnswer;
+  delete state.drill.drafts[currentQuestion];
   state.drill.current = currentQuestion;
   if (selectedAnswer !== questions[currentQuestion].answer) {
     addMistake(`快检第 ${currentQuestion + 1} 题（${questions[currentQuestion].topic}）：${questions[currentQuestion].explain}`, true);
@@ -3356,34 +4340,41 @@ function checkAnswer() {
 }
 
 function nextQuestion() {
-  if (currentQuestion === questions.length - 1) {
-    state.drill.current = 0;
-    state.drill.answers = {};
-    currentQuestion = 0;
+  const visibleIndexes = getVisibleQuestionIndexes();
+  const position = visibleIndexes.indexOf(currentQuestion);
+  if (position === visibleIndexes.length - 1) {
+    visibleIndexes.forEach((index) => {
+      delete state.drill.answers[index];
+      delete state.drill.drafts[index];
+    });
+    currentQuestion = visibleIndexes[0] ?? 0;
   } else {
-    currentQuestion += 1;
-    state.drill.current = currentQuestion;
+    currentQuestion = visibleIndexes[position + 1];
   }
+  state.drill.current = currentQuestion;
   saveState();
   renderDrill();
   renderStats();
 }
 
 function renderDrillStats() {
-  const answers = Object.entries(state.drill.answers);
+  const visibleIndexes = getVisibleQuestionIndexes();
+  const answers = visibleIndexes
+    .filter((index) => state.drill.answers[index] !== undefined)
+    .map((index) => [index, state.drill.answers[index]]);
   const correct = answers.filter(([index, answer]) => questions[Number(index)].answer === answer).length;
   const answered = answers.length;
   const wrong = answered - correct;
   document.getElementById("drillCorrect").textContent = correct;
   document.getElementById("drillWrong").textContent = wrong;
-  document.getElementById("drillPercent").textContent = `${Math.round((answered / questions.length) * 100)}%`;
-  document.getElementById("drillBar").style.width = `${(answered / questions.length) * 100}%`;
+  document.getElementById("drillPercent").textContent = `${Math.round((answered / Math.max(1, visibleIndexes.length)) * 100)}%`;
+  document.getElementById("drillBar").style.width = `${(answered / Math.max(1, visibleIndexes.length)) * 100}%`;
 
   const map = document.getElementById("questionMap");
-  map.innerHTML = questions.map((_, index) => {
+  map.innerHTML = visibleIndexes.map((index, visibleIndex) => {
     const answer = state.drill.answers[index];
     const className = answer === undefined ? "" : answer === questions[index].answer ? "correct" : "wrong";
-    return `<button type="button" class="${className} ${index === currentQuestion ? "current" : ""}" data-question="${index}" aria-label="第 ${index + 1} 题">${index + 1}</button>`;
+    return `<button type="button" class="${className} ${index === currentQuestion ? "current" : ""}" data-question="${index}" aria-label="第 ${visibleIndex + 1} 题">${visibleIndex + 1}</button>`;
   }).join("");
 
   map.querySelectorAll("button").forEach((button) => {
@@ -3511,6 +4502,10 @@ function bindInteractions() {
 
   document.getElementById("checkAnswer").addEventListener("click", checkAnswer);
   document.getElementById("nextQuestion").addEventListener("click", nextQuestion);
+  document.getElementById("clearPracticeFilter").addEventListener("click", () => {
+    drillFilter = null;
+    renderDrill();
+  });
   document.getElementById("formulaSearch").addEventListener("input", (event) => renderFormulas(event.target.value));
 
   document.getElementById("mistakeForm").addEventListener("submit", (event) => {
@@ -3568,6 +4563,11 @@ function bindInteractions() {
 
   document.getElementById("timerToggle").addEventListener("click", toggleTimer);
   document.getElementById("timerReset").addEventListener("click", resetTimer);
+
+  document.getElementById("closeTaskDialog").addEventListener("click", closeTaskDialog);
+  document.getElementById("taskDialog").addEventListener("click", (event) => {
+    if (event.target === event.currentTarget) closeTaskDialog();
+  });
 }
 
 function moveCard() {
