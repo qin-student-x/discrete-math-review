@@ -655,6 +655,140 @@ a {
   color: rgba(255, 255, 255, 0.65);
 }
 
+.mindmap-section {
+  padding-top: 110px;
+}
+
+.mindmap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 220px 1fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 74px);
+  padding: 42px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at center, rgba(47, 107, 85, 0.1) 0, transparent 42%),
+    var(--white);
+}
+
+.mindmap::before,
+.mindmap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18%;
+  height: 1px;
+  background: rgba(47, 107, 85, 0.25);
+}
+
+.mindmap::before {
+  left: 27%;
+}
+
+.mindmap::after {
+  right: 27%;
+}
+
+.map-side {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 12px;
+}
+
+.map-node {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 2px 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.map-node:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.map-node b {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 9px;
+}
+
+.map-node span {
+  font: 700 15px/1.4 var(--serif);
+}
+
+.map-node small {
+  color: var(--ink-soft);
+  font-size: 8px;
+}
+
+.map-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 210px;
+  height: 210px;
+  margin: auto;
+  border: 14px solid var(--green-pale);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  text-align: center;
+  box-shadow: 0 0 0 1px rgba(47, 107, 85, 0.3);
+}
+
+.map-core span,
+.map-core small {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.map-core strong {
+  margin: -20px 0;
+  font: 700 31px/1.3 var(--serif);
+}
+
+.pace-banner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 22px;
+  margin-top: 14px;
+  padding: 17px 20px;
+  border-radius: 14px;
+  background: var(--yellow);
+}
+
+.pace-banner strong {
+  font: 700 16px/1.4 var(--serif);
+}
+
+.pace-banner span {
+  color: rgba(24, 40, 37, 0.72);
+  font-size: 10px;
+}
+
 .today-section,
 .plan-section,
 .knowledge-section,
@@ -905,6 +1039,7 @@ a {
 
 .task-sheet {
   padding: 18px;
+  margin-bottom: 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--paper);
@@ -931,6 +1066,64 @@ a {
   background: var(--white);
   color: var(--green-deep);
   font: 600 11px/1.75 var(--serif);
+}
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lesson-card {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--white);
+}
+
+.lesson-card b {
+  color: var(--orange);
+  font-size: 9px;
+}
+
+.lesson-card p {
+  margin: 4px 0;
+  font: 700 15px/1.45 var(--serif);
+}
+
+.lesson-card small {
+  color: var(--ink-soft);
+  font-size: 9px;
+}
+
+.truth-grid {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--line);
+}
+
+.truth-grid > div {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+}
+
+.truth-grid b,
+.truth-grid span {
+  padding: 8px 3px;
+  background: var(--white);
+  text-align: center;
+  font-size: 9px;
+}
+
+.truth-grid b {
+  background: var(--green);
+  color: var(--white);
 }
 
 .task-dialog-actions {
@@ -964,6 +1157,23 @@ a {
   color: var(--green);
   font-size: 9px;
   font-weight: 700;
+}
+
+.guide-action {
+  padding: 15px 18px;
+  border-left: 4px solid var(--orange);
+  border-radius: 0 12px 12px 0;
+  background: var(--orange-pale);
+}
+
+.guide-action strong {
+  font: 700 15px/1.4 var(--serif);
+}
+
+.guide-action p {
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-size: 10px;
 }
 
 .diag-top {
@@ -1922,17 +2132,23 @@ a {
 }
 
 .mistake-item {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: start;
-  gap: 13px;
-  padding: 17px;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--white);
 }
 
-.mistake-item > span {
+.mistake-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.mistake-head > span {
   padding: 4px 8px;
   border-radius: 999px;
   background: var(--orange-pale);
@@ -1941,25 +2157,78 @@ a {
   font-weight: 800;
 }
 
-.mistake-item p {
+.mistake-head small {
+  color: #89928e;
+  font-size: 8px;
+}
+
+.mistake-content {
+  padding: 15px;
+}
+
+.mistake-content h3 {
+  margin: 0 0 12px;
+  font: 700 17px/1.55 var(--serif);
+}
+
+.mistake-content p {
   margin: 0;
   color: var(--ink-soft);
   font-size: 11px;
   line-height: 1.65;
 }
 
-.mistake-item small {
+.mistake-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mistake-compare p {
+  padding: 9px 10px;
+  border-radius: 9px;
+  line-height: 1.55;
+}
+
+.mistake-compare b,
+.mistake-explain b {
   display: block;
-  margin-top: 5px;
-  color: #89928e;
+  margin-bottom: 3px;
+  color: var(--ink);
   font-size: 8px;
 }
 
-.mistake-item button {
-  border: 0;
-  background: transparent;
+.wrong-answer {
+  background: var(--orange-pale);
+}
+
+.right-answer {
+  background: var(--green-pale);
+}
+
+.mistake-explain {
+  padding: 10px;
+  border-radius: 9px;
+  background: var(--paper);
+}
+
+.mistake-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.mistake-actions button {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
   color: var(--ink-soft);
-  font-size: 15px;
+  font-size: 9px;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -2264,6 +2533,38 @@ footer a {
     grid-template-columns: 1fr;
   }
 
+  .mindmap-section {
+    padding-top: 88px;
+  }
+
+  .mindmap {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .mindmap::before,
+  .mindmap::after {
+    display: none;
+  }
+
+  .map-core {
+    order: -1;
+    width: 160px;
+    height: 160px;
+    border-width: 10px;
+  }
+
+  .map-core strong {
+    margin: -12px 0;
+    font-size: 25px;
+  }
+
+  .pace-banner {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
   .rule-card {
     min-height: auto;
   }
@@ -2294,6 +2595,16 @@ footer a {
 
   .task-dialog-actions > * {
     flex: 1 1 140px;
+  }
+
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .truth-grid b,
+  .truth-grid span {
+    padding: 7px 1px;
+    font-size: 8px;
   }
 
   .today-card {
@@ -2375,17 +2686,12 @@ footer a {
     grid-column: 2;
   }
 
-  .mistake-item {
-    grid-template-columns: 1fr auto;
+  .mistake-compare {
+    grid-template-columns: 1fr;
   }
 
-  .mistake-item > span {
-    width: fit-content;
-  }
-
-  .mistake-item p {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .mistake-list {
+    order: -1;
   }
 
   .exam-checklist {
@@ -2457,6 +2763,7 @@ footer a {
     <nav class="main-nav" aria-label="主导航">
       <a href="#today">今日</a>
       <a href="#plan">计划</a>
+      <a href="#mindmap">思维导图</a>
       <a href="#knowledge">知识地图</a>
       <a href="#practice">刷题</a>
       <a href="#formulas">速查</a>
@@ -2496,7 +2803,7 @@ footer a {
 
   <nav class="mobile-dock" aria-label="手机快捷导航">
     <a href="#today"><span>今</span><small>今日</small></a>
-    <a href="#plan"><span>计</span><small>计划</small></a>
+    <a href="#mindmap"><span>图</span><small>导图</small></a>
     <a href="#practice"><span>练</span><small>刷题</small></a>
     <a href="#formulas"><span>查</span><small>速查</small></a>
     <a href="#mistakes"><span>错</span><small>错题</small></a>
@@ -2594,6 +2901,37 @@ footer a {
           <h3>限时模拟</h3>
           <p>从 12 月 21 日开始只做整卷与错题，不再开新知识点。</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section-shell mindmap-section" id="mindmap">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CONCEPT MIND MAP</span>
+          <h2>先看懂整门课怎么连起来</h2>
+        </div>
+        <p>点击任意分支打开完整学习手册：核心概念、例题、易错点和做题路线。</p>
+      </div>
+      <div class="mindmap">
+        <div class="map-side map-left">
+          <button class="map-node" type="button" data-guide="0"><b>01</b><span>命题逻辑</span><small>真值 · 等值 · 推理</small></button>
+          <button class="map-node" type="button" data-guide="2"><b>03</b><span>集合</span><small>运算 · 幂集 · 证明</small></button>
+          <button class="map-node" type="button" data-guide="4"><b>05</b><span>偏序与函数</span><small>Hasse · 单满双射</small></button>
+        </div>
+        <div class="map-core">
+          <span>DISCRETE MATH</span>
+          <strong>离散数学</strong>
+          <small>概念不是孤岛</small>
+        </div>
+        <div class="map-side map-right">
+          <button class="map-node" type="button" data-guide="1"><b>02</b><span>谓词逻辑</span><small>量词 · 辖域 · 前束</small></button>
+          <button class="map-node" type="button" data-guide="3"><b>04</b><span>关系</span><small>性质 · 闭包 · 划分</small></button>
+          <button class="map-node" type="button" data-guide="5"><b>06</b><span>图、树与算法</span><small>判定 · 遍历 · MST</small></button>
+        </div>
+      </div>
+      <div class="pace-banner">
+        <strong>每天 25 题怎么安排？</strong>
+        <span>建议 10 道新题 + 10 道旧题 + 5 道错题重做。剩余 13 天约 325 次练习，重点题需要二刷，不能只追求做完。</span>
       </div>
     </section>
 
@@ -2818,7 +3156,7 @@ footer a {
   <footer>
     <div>
       <strong>离散数学 · 期末冲刺</strong>
-      <p>依据课堂投屏整理，共 41 页；知识点结合 Oscar Levin《Discrete Mathematics: An Open Introduction, 4th Edition》核对。覆盖范围以老师最终通知为准。</p>
+      <p>依据课堂投屏整理，共 41 页；知识点结合 <a href="https://discrete.openmathbooks.org/dmoi4/" target="_blank" rel="noopener">Discrete Mathematics: An Open Introduction, 4th Edition</a> 核对。覆盖范围以老师最终通知为准。</p>
     </div>
     <a href="#top">回到顶部 ↑</a>
   </footer>
@@ -3567,6 +3905,177 @@ questions.push(
   }
 );
 
+questions.push(
+  {
+    topic: "命题判断",
+    type: "定义",
+    q: "下列哪一句是假命题？",
+    options: ["3+2=6", "请坐下", "x²=4", "今天累吗？"],
+    answer: 0,
+    explain: "“3+2=6”是陈述句且真值唯一，只是其真值为假，因此它仍是命题。"
+  },
+  {
+    topic: "命题判断",
+    type: "定义",
+    q: "“π 是无理数”属于什么？",
+    options: ["祈使句", "真命题", "假命题", "无法判断真假的句子"],
+    answer: 1,
+    explain: "它是陈述句，并且 π 确实是无理数，所以是真命题。"
+  },
+  {
+    topic: "命题判断",
+    type: "反例",
+    q: "为什么“x²=4”不是命题？",
+    options: ["因为式子太短", "因为 x 未确定，真值不唯一", "因为它一定为假", "因为含有等号"],
+    answer: 1,
+    explain: "变量 x 未确定时，句子可能为真也可能为假，因此没有唯一真值。"
+  },
+  {
+    topic: "命题逻辑",
+    type: "自然语言",
+    q: "“除非 p，否则 q”通常符号化为？",
+    options: ["p→q", "¬p→q", "q→p", "¬q→p"],
+    answer: 1,
+    explain: "“除非 p，否则 q”表示若不是 p 就 q，因此是 ¬p→q，也等价于 p∨q。"
+  },
+  {
+    topic: "命题逻辑",
+    type: "蕴涵",
+    q: "“p 是 q 的必要条件”应写成？",
+    options: ["p→q", "q→p", "p↔q", "¬p→q"],
+    answer: 1,
+    explain: "p 是 q 的必要条件表示“有 q 就必有 p”，即 q→p。"
+  },
+  {
+    topic: "命题逻辑",
+    type: "蕴涵",
+    q: "“p 是 q 的充分条件”应写成？",
+    options: ["q→p", "p→q", "¬p→q", "p∧q"],
+    answer: 1,
+    explain: "p 足以保证 q，因此 p→q。"
+  },
+  {
+    topic: "等值式",
+    type: "否定",
+    q: "¬(p→q) 与哪个式子等价？",
+    options: ["¬p∧q", "p∧¬q", "¬p∨q", "p∨¬q"],
+    answer: 1,
+    explain: "p→q≡¬p∨q，因此 ¬(p→q)≡p∧¬q。"
+  },
+  {
+    topic: "等值式",
+    type: "逆命题",
+    q: "p→q 的逆命题是？",
+    options: ["¬p→¬q", "q→p", "¬q→¬p", "p↔q"],
+    answer: 1,
+    explain: "交换前件和后件得到逆命题 q→p；它与原命题不一定等价。"
+  },
+  {
+    topic: "等值式",
+    type: "逆否命题",
+    q: "与原命题 p→q 一定等价的是？",
+    options: ["q→p", "¬p→¬q", "¬q→¬p", "p∧¬q"],
+    answer: 2,
+    explain: "逆否命题 ¬q→¬p 与原命题等价；逆命题和否命题通常不等价。"
+  },
+  {
+    topic: "等值式",
+    type: "等价命题",
+    q: "¬p∨q 与哪个式子等价？",
+    options: ["p→q", "q→p", "p∧q", "p↔q"],
+    answer: 0,
+    explain: "这是蕴涵等值式 p→q≡¬p∨q。"
+  },
+  {
+    topic: "命题逻辑",
+    type: "等价",
+    q: "p↔q 在什么情况下为假？",
+    options: ["p、q 都真", "p、q 都假", "p、q 一真一假", "只有 p 为假时"],
+    answer: 2,
+    explain: "双条件命题表示两个命题真值相同；一真一假时为假。"
+  },
+  {
+    topic: "等值式",
+    type: "重言式",
+    q: "下列哪个是重言式？",
+    options: ["p∧¬p", "p∨¬p", "p∧q", "p→q"],
+    answer: 1,
+    explain: "p∨¬p 在任何真值指派下都为真，因此是重言式。"
+  },
+  {
+    topic: "等值式",
+    type: "矛盾式",
+    q: "下列哪个是矛盾式？",
+    options: ["p∨¬p", "p→p", "p∧¬p", "p↔p"],
+    answer: 2,
+    explain: "p 与 ¬p 不可能同时为真，因此 p∧¬p 恒假。"
+  },
+  {
+    topic: "等值式",
+    type: "分配律",
+    q: "p∨(q∧r) 与哪个式子等价？",
+    options: ["(p∨q)∧(p∨r)", "(p∧q)∨r", "p∧(q∨r)", "(p∨q)∧r"],
+    answer: 0,
+    explain: "析取对合取满足分配律：p∨(q∧r)≡(p∨q)∧(p∨r)。"
+  },
+  {
+    topic: "推理证明",
+    type: "规则",
+    q: "由 p→q 与 p 可以推出？",
+    options: ["¬q", "q", "p∧q", "¬p"],
+    answer: 1,
+    explain: "这是假言推理：p→q，p ⇒ q。"
+  },
+  {
+    topic: "推理证明",
+    type: "规则",
+    q: "由 p→q 与 ¬q 可以推出？",
+    options: ["p", "¬p", "q", "p∨q"],
+    answer: 1,
+    explain: "这是拒取式：p→q，¬q ⇒ ¬p。"
+  },
+  {
+    topic: "命题逻辑",
+    type: "符号化",
+    q: "“如果下雨，我就带伞”应符号化为？",
+    options: ["雨∧伞", "雨→伞", "伞→雨", "雨↔伞"],
+    answer: 1,
+    explain: "“如果 A，就 B”表示 A 是 B 的充分条件，因此写成 A→B。"
+  },
+  {
+    topic: "等值式",
+    type: "德摩根",
+    q: "¬(p∨q) 与哪个式子等价？",
+    options: ["¬p∨¬q", "¬p∧¬q", "p∧q", "¬p→q"],
+    answer: 1,
+    explain: "否定析取时，析取变合取，并分别否定：¬(p∨q)≡¬p∧¬q。"
+  },
+  {
+    topic: "等值式",
+    type: "德摩根",
+    q: "¬p∧¬q 可以改写成？",
+    options: ["¬(p∨q)", "¬(p∧q)", "p∨q", "p→q"],
+    answer: 0,
+    explain: "这是德摩根律的反向使用：两个命题都假，等价于“至少一个为真”的否定。"
+  },
+  {
+    topic: "等值式",
+    type: "蕴涵",
+    q: "p∨q 与哪个条件式等价？",
+    options: ["p→q", "¬p→q", "q→p", "¬p→¬q"],
+    answer: 1,
+    explain: "¬p→q≡p∨q；也可理解为“如果 p 不成立，那么必须由 q 成立”。"
+  },
+  {
+    topic: "等值式",
+    type: "双条件",
+    q: "(p→q)∧(q→p) 与哪个式子等价？",
+    options: ["p∨q", "p∧q", "p↔q", "p→q"],
+    answer: 2,
+    explain: "p→q 与 q→p 同时成立，正好表示 p、q 互相推出，即 p↔q。"
+  }
+);
+
 const flashcards = [
   {
     topic: "命题逻辑",
@@ -3723,6 +4232,209 @@ const dayResources = [
   { knowledge: 5, practiceTopics: ["最小生成树"] },
   { knowledge: 5, practiceTopics: [] },
   { knowledge: 0, practiceTopics: [] }
+];
+
+const knowledgeGuides = [
+  {
+    title: "命题逻辑",
+    intro: "目标不是背符号，而是把自然语言准确翻译成公式，并能用真值表、等值式和推理规则判断真假。",
+    sections: [
+      ["先抓底层概念", [
+        "命题：能判断唯一真假的陈述句。疑问句、祈使句、感叹句、含未确定变量的开语句不是命题。",
+        "命题真假与“我们现在是否知道”不同；只要客观上真值唯一，它就是命题。",
+        "原子命题不可再分；复合命题由联结词组合得到。"
+      ]],
+      ["五种联结词", [
+        "¬p 取反；p∧q 两者都真才真；p∨q 至少一个真。",
+        "p→q 只在前件真、后件假时假；p↔q 在两者真值相同时真。",
+        "自然语言：“只要 p 就 q”＝p→q；“只有 p 才 q”＝q→p；“除非 p，否则 q”＝¬p→q。"
+      ]],
+      ["例题：怎样读懂一句话", [
+        "例：只有认真复习，才能通过考试。令 R=认真复习，P=通过考试。含义是“通过考试会推出认真复习”，因此写成 P→R。",
+        "例：¬(p→q) 不是 ¬p→¬q。先化 p→q≡¬p∨q，再否定得 p∧¬q。",
+        "例：p∨(q∧r) 与 (p∨q)∧(p∨r) 等价，这是分配律。"
+      ]],
+      ["证明与推理", [
+        "等值式证明：从一侧出发，逐行使用已知等值式；每一步都要能说出依据。",
+        "推理证明：前提可以随时引入，已得结论可以继续使用，等值式可以替换子公式。",
+        "假言推理：p→q，p ⇒ q；拒取式：p→q，¬q ⇒ ¬p；假言三段论：p→q，q→r ⇒ p→r。"
+      ]],
+      ["最容易错", [
+        "把“必要条件”和“充分条件”的方向写反。",
+        "p→q 在前件为假时误判为假。",
+        "真值表漏写原子命题的所有 2ⁿ 种组合。",
+        "证明时只写“化简得”，没有说明用了哪条等值式或推理规则。"
+      ]]
+    ],
+    actions: "今天先做 10 道诊断，再做命题章节题；错题必须重做一次并说出错因。"
+  },
+  {
+    title: "谓词逻辑",
+    intro: "命题逻辑看不到“所有、存在、对象具有什么性质”；谓词逻辑用个体、谓词、量词把这些结构写清楚。",
+    sections: [
+      ["三个构件", [
+        "个体域：讨论对象的范围，例如全体学生、全体整数。",
+        "谓词：描述对象性质或对象之间的关系，例如 S(x)=x 是学生。",
+        "量词：∀x 表示全称，∃x 表示存在。"
+      ]],
+      ["符号化规则", [
+        "全称量词配蕴涵：∀x(S(x)→P(x)) 表示“所有学生都通过考试”。",
+        "存在量词配合取：∃x(S(x)∧P(x)) 表示“有学生通过考试”。",
+        "全称后若直接写 ∧，会额外要求所有对象都是学生；存在后若用 →，会在非学生对象上轻易为真。"
+      ]],
+      ["辖域与变元", [
+        "量词及其后面被约束的子公式构成辖域。",
+        "在量词辖域中出现的同名变元是约束变元；不在任何相应量词辖域中的是自由变元。",
+        "量词后有括号时，括号内是该量词的主要辖域；没有括号时，邻接子公式是辖域。"
+      ]],
+      ["量词等值与前束范式", [
+        "¬∀xP(x)≡∃x¬P(x)；¬∃xP(x)≡∀x¬P(x)。",
+        "如果 B 中不含 x，则量词辖域可以收缩或扩张，例如 ∀x(A(x)∧B)≡∀xA(x)∧B。",
+        "前束范式要求所有量词都在公式最前面，且每个量词的辖域延伸到公式末端。"
+      ]],
+      ["最容易错", [
+        "∀ 后误用 ∧，∃ 后误用 →。",
+        "否定量词时只把谓词取否，忘记翻转量词。",
+        "把自由变元和约束变元混在一起。",
+        "改写前束范式时顺手改变量词顺序，导致含义变化。"
+      ]]
+    ],
+    actions: "看到自然语言先写“对象范围—性质—量词”，再选蕴涵或合取。"
+  },
+  {
+    title: "集合",
+    intro: "集合题的核心是把“元素与集合”“集合与集合”分清，并能用定义和恒等式完成证明。",
+    sections: [
+      ["关系和运算", [
+        "x∈A 表示元素属于集合；B⊆A 表示 B 的每个元素都属于 A。",
+        "交集 A∩B、并集 A∪B、差集 A−B、补集 Aᶜ 都先用元素条件理解。",
+        "A−B={x|x∈A 且 x∉B}=A∩Bᶜ。"
+      ]],
+      ["幂集", [
+        "P(A) 是 A 的所有子集组成的集合，注意其元素本身是集合。",
+        "若 |A|=n，则 |P(A)|=2ⁿ；P(A) 一定包含 ∅ 和 A。",
+        "列举幂集时先列空集，再列一元、二元……最后列全集，避免漏项。"
+      ]],
+      ["集合恒等式", [
+        "德摩根律：(A∪B)ᶜ=Aᶜ∩Bᶜ；(A∩B)ᶜ=Aᶜ∪Bᶜ。",
+        "分配律：A∩(B∪C)=(A∩B)∪(A∩C)；A∪(B∩C)=(A∪B)∩(A∪C)。",
+        "证明两个集合相等，可以双向证明包含，也可以逐项使用元素定义与恒等式。"
+      ]],
+      ["例题思路", [
+        "证 A∩(B−A)=∅：任取 x∈A∩(B−A)，则 x∈A 且 x∈B−A；后者又要求 x∉A，产生矛盾。",
+        "证 A−B=A∩Bᶜ：从元素定义直接等价变形，明确指出并、交、差、补的含义。"
+      ]],
+      ["最容易错", [
+        "把 ∅∈A 和 ∅⊆A 混淆。",
+        "幂集元素个数误写成 n 或 2n。",
+        "差集方向写反：A−B 不是 B−A。",
+        "证明集合相等只举例，没有证明包含关系。"
+      ]]
+    ],
+    actions: "先把每个符号翻译成“x 满足什么条件”，再选择包含证明或恒等式变形。"
+  },
+  {
+    title: "关系",
+    intro: "关系是笛卡尔积的子集。所有性质判断都可以回到有序对，也可以借助矩阵和关系图快速检查。",
+    sections: [
+      ["三种表示", [
+        "集合表示：列出所有满足条件的有序对。",
+        "矩阵表示：固定元素顺序，行表示第一个分量、列表示第二个分量；有关系填 1。",
+        "关系图：元素作顶点，有序对作有向边；自环代表 (x,x)。"
+      ]],
+      ["四种性质", [
+        "自反：每个 x 都有 (x,x)；反例是某个元素没有自环。",
+        "对称：有 (x,y) 就必须有 (y,x)；反对称：x≠y 时不能同时有 (x,y) 和 (y,x)。",
+        "传递：有 (x,y)、(y,z)，就必须有 (x,z)。检查时不要漏掉所有两步路径。"
+      ]],
+      ["闭包、等价关系与划分", [
+        "自反闭包补所有缺失自环；对称闭包补所有反向边；传递闭包补所有正长度路径端点。",
+        "等价关系=自反+对称+传递。每个元素生成等价类，等价类两两不交并且并为全集。",
+        "模 n 同余 a≡b(mod n) 当且仅当 n 整除 a−b，也可理解为二者除以 n 余数相同。"
+      ]],
+      ["例题思路", [
+        "判断传递性：列出所有形如 x→y、y→z 的两步路径，逐条检查 x→z 是否存在。",
+        "由划分反写关系：同一块内的任意两个元素都相关，不同块之间不相关。"
+      ]],
+      ["最容易错", [
+        "把“存在一个自环”误当成自反。",
+        "把对称与反对称理解成互斥；实际上二者可能都不成立。",
+        "判断反对称时忘记只比较不同元素。",
+        "只检查一条两步路径就宣布传递。"
+      ]]
+    ],
+    actions: "性质判断先看定义中的“所有、若…则…”，再选择找反例。"
+  },
+  {
+    title: "偏序与函数",
+    intro: "偏序研究“谁不比谁小”；函数研究两个集合之间怎样对应。两者都要求定义和证明步骤准确。",
+    sections: [
+      ["偏序与 Hasse 图", [
+        "偏序关系具有自反性、反对称性、传递性。",
+        "b 覆盖 a：a<b，且不存在 c 使 a<c<b。",
+        "Hasse 图：删除自环，删除可由传递性推出的边，只保留覆盖关系，小元素放下方，去掉箭头。"
+      ]],
+      ["特殊元素与界", [
+        "极大元：没有更大的集合内元素；最大元：能大于或等于所有元素。",
+        "极小元和最小元方向相反。",
+        "上界是位于 B 中所有元素上方的元素；上确界是最小上界，下确界是最大下界。",
+        "整除偏序中，上确界通常是最小公倍数，下确界通常是最大公约数。"
+      ]],
+      ["函数与映射性质", [
+        "函数 f:A→B：A 中每个元素恰有一个像。",
+        "单射：f(x₁)=f(x₂) ⇒ x₁=x₂，不同原像不能映到同一像。",
+        "满射：对每个 y∈B，都存在 x∈A 使 f(x)=y。",
+        "双射：同时是单射和满射。"
+      ]],
+      ["例题思路", [
+        "证单射：设两个像相等，反推出两个原像相等。",
+        "证满射：任取陪域中的 y，解出 x，再验证 x 确实属于定义域。",
+        "找极大元：只看是否存在比它更大的元素；找最大元：必须能与所有元素比较。"
+      ]],
+      ["最容易错", [
+        "Hasse 图保留传递边或箭头。",
+        "极大元写成最大元。",
+        "单射和满射只证一半就称为双射。",
+        "满射时求出的原像不在定义域中仍继续使用。"
+      ]]
+    ],
+    actions: "先画 Hasse 图或明确集合关系，再按定义逐条证明，避免只靠直觉。"
+  },
+  {
+    title: "图、树与算法",
+    intro: "图论部分要把“图的性质”和“算法步骤”分开：判定题看条件，算法题看过程是否完整。",
+    sections: [
+      ["基础概念", [
+        "握手定理：无向图中所有顶点度数之和等于 2m，因此必为偶数。",
+        "完全图 Kₙ 有 n(n−1)/2 条边；图的同构保持邻接关系和度数分布。",
+        "欧拉图：能经过每条边恰好一次并回到起点；哈密顿图：经过每个顶点恰好一次并回到起点。"
+      ]],
+      ["图的结构判定", [
+        "连通无向图是欧拉图 ⇔ 所有顶点度数为偶数。",
+        "存在欧拉通路但不构成回路时，恰有两个奇度顶点。",
+        "无向图是二部图 ⇔ 没有奇圈。",
+        "树=连通无回路；n 个顶点的树有 n−1 条边。"
+      ]],
+      ["树与编码", [
+        "先序：根左右；中序：左根右；后序：左右根。",
+        "Huffman 算法每次合并当前权值最小的两个结点，新结点权值为两者之和。",
+        "Huffman 编码是前缀码，任一码字都不是另一码字的前缀。",
+        "波兰式从右向左计算；逆波兰式从左向右计算。"
+      ]],
+      ["最小生成树", [
+        "Kruskal：非环边按权从小到大排序，每次选不成环的最小权边，直到 n−1 条。",
+        "Prim：从一棵树开始，每次选连接树内与树外顶点的最小权边。",
+        "所有生成树都有 n−1 条边；最小生成树比较的是总权值。"
+      ]],
+      ["最容易错", [
+        "欧拉图与哈密顿图条件混用。",
+        "只判断连通，没有检查奇度顶点。",
+        "Huffman 合并后忘记把新权值放回候选集合。",
+        "Kruskal 选边时不检查是否成环，Prim 选到了树内部的边。"
+      ]]
+    ],
+    actions: "判定题先圈出“边/顶点、连通、奇度/奇圈”，算法题固定写选边表。"
+  }
 ];
 
 let state = loadState();
@@ -3943,23 +4655,46 @@ function openDefinitionLesson() {
   showTaskDialog(`
     <span class="eyebrow">TODAY · 命题定义</span>
     <h2 id="taskDialogTitle">命题定义 + 反例</h2>
-    <p class="task-dialog-lead">命题是“可以判断唯一真假的陈述句”。先判断句子类型，再看真值是否唯一。</p>
+    <p class="task-dialog-lead">这一项不只是背一句定义。你要能区分“句子类型”“真值是否唯一”和“真假本身是什么”三个层次。</p>
     <div class="task-sheet">
-      <h3>哪些不是命题？</h3>
+      <h3>1. 形式定义</h3>
+      <p class="task-dialog-lead">具有确切真假的陈述句称为命题。它必须同时满足：① 是陈述句；② 真值唯一；③ 真值客观确定。</p>
+      <div class="task-formula">命题不一定为真。一个问题可以是假命题；关键是它作为陈述句有唯一的真或假。</div>
+    </div>
+    <div class="lesson-grid">
+      <article class="lesson-card"><b>是命题</b><p>3+2=6</p><small>陈述句，真值唯一：假。</small></article>
+      <article class="lesson-card"><b>是命题</b><p>π 是无理数</p><small>陈述句，真值唯一：真。</small></article>
+      <article class="lesson-card"><b>不是命题</b><p>请把书合上。</p><small>祈使句，没有真值。</small></article>
+      <article class="lesson-card"><b>不是命题</b><p>你今天累吗？</p><small>疑问句，没有真值。</small></article>
+      <article class="lesson-card"><b>不是命题</b><p>x+2=5</p><small>变量未确定，真值不唯一。</small></article>
+      <article class="lesson-card"><b>不是命题</b><p>这门课真难啊！</p><small>感叹句，没有真值。</small></article>
+    </div>
+    <div class="task-sheet">
+      <h3>2. 常见非命题</h3>
       <ul>
-        <li>感叹句：这门课真难啊！</li>
-        <li>祈使句：请把作业交上来。</li>
+        <li>祈使句：请交作业、请安静。</li>
         <li>疑问句：明天会考试吗？</li>
-        <li>含未确定变量：x + 2 = 5。</li>
-        <li>真值无法判断：这句话是假的。</li>
+        <li>感叹句：太好了！</li>
+        <li>含未确定变量：x>3、n 是偶数。</li>
+        <li>自指导致悖论：这句话是假的。</li>
+        <li>纯名称或短语：离散数学、第二章。</li>
       </ul>
-      <div class="task-formula">判断题先问两句：① 它是陈述句吗？② 它现在有唯一真值吗？</div>
+    </div>
+    <div class="task-sheet">
+      <h3>3. 考场判断流程</h3>
+      <ul>
+        <li>第一步：它是不是完整陈述句？</li>
+        <li>第二步：句中是否有未指定的变量？</li>
+        <li>第三步：当前是否有唯一真值？</li>
+        <li>第四步：再判断真值为真还是假。</li>
+      </ul>
+      <div class="task-formula">“判断命题”与“判断真假”是两层任务：先确认它是命题，再讨论真假。</div>
     </div>
     <div class="task-dialog-actions">
       <button class="task-primary" type="button" data-complete-task="${getTodayPlanIndex()}:1">我看懂了，完成本项</button>
-      <button type="button" data-open-practice="${getTodayPlanIndex()}">去做命题题</button>
+      <button type="button" data-open-practice="${getTodayPlanIndex()}">做 25 道命题章节题</button>
     </div>
-    <p class="task-save-note">点击完成后会自动保存。</p>
+    <p class="task-save-note">阅读任务无法自动判断“是否理解”，所以由你确认完成；诊断题会按实际答题自动完成。</p>
   `);
   bindTaskDialogActions();
 }
@@ -3968,9 +4703,9 @@ function openConnectivesLesson() {
   showTaskDialog(`
     <span class="eyebrow">TODAY · 五种联结词</span>
     <h2 id="taskDialogTitle">五种联结词辨析</h2>
-    <p class="task-dialog-lead">先记真值条件，再记自然语言中的常见表达。</p>
+    <p class="task-dialog-lead">这一页把真值表、自然语言、优先级和易错点一次讲全。重点是“遇到一句话怎么翻译”。</p>
     <div class="task-sheet">
-      <h3>一句话规则</h3>
+      <h3>1. 真值条件</h3>
       <ul>
         <li><strong>¬p</strong>：取反。</li>
         <li><strong>p∧q</strong>：两者都真才真。</li>
@@ -3978,11 +4713,38 @@ function openConnectivesLesson() {
         <li><strong>p→q</strong>：只在 p 真、q 假时为假。</li>
         <li><strong>p↔q</strong>：两者真值相同时为真。</li>
       </ul>
-      <div class="task-formula">“只要 p 就 q”＝p→q；“只有 p 才 q”＝q→p。</div>
+    </div>
+    <div class="truth-grid" aria-label="五种联结词真值表">
+      <div><b>p</b><b>q</b><b>¬p</b><b>p∧q</b><b>p∨q</b><b>p→q</b><b>p↔q</b></div>
+      <div><span>T</span><span>T</span><span>F</span><span>T</span><span>T</span><span>T</span><span>T</span></div>
+      <div><span>T</span><span>F</span><span>F</span><span>F</span><span>T</span><span>F</span><span>F</span></div>
+      <div><span>F</span><span>T</span><span>T</span><span>F</span><span>T</span><span>T</span><span>F</span></div>
+      <div><span>F</span><span>F</span><span>T</span><span>F</span><span>F</span><span>T</span><span>T</span></div>
+    </div>
+    <div class="task-sheet">
+      <h3>2. 自然语言翻译</h3>
+      <ul>
+        <li>“只要 p 就 q”＝p→q。</li>
+        <li>“只有 p 才 q”＝q→p。</li>
+        <li>“p 是 q 的充分条件”＝p→q。</li>
+        <li>“p 是 q 的必要条件”＝q→p。</li>
+        <li>“除非 p，否则 q”＝¬p→q。</li>
+        <li>“p 当且仅当 q”＝p↔q。</li>
+      </ul>
+      <div class="task-formula">看到“只有”先反过来；看到“除非”先把“除非”后的 p 取否。</div>
+    </div>
+    <div class="task-sheet">
+      <h3>3. 优先级与易错点</h3>
+      <ul>
+        <li>通常按 ¬、∧、∨、→、↔ 的顺序结合；有括号时先算括号。</li>
+        <li>p→q 和 q→p 不等价；交换前后件会变成逆命题。</li>
+        <li>¬(p→q) 不是 ¬p→¬q，而是 p∧¬q。</li>
+        <li>蕴涵只在前件真、后件假时为假，前件为假时整个式子为真。</li>
+      </ul>
     </div>
     <div class="task-dialog-actions">
       <button class="task-primary" type="button" data-complete-task="${getTodayPlanIndex()}:2">我分清了，完成本项</button>
-      <button type="button" data-open-practice="${getTodayPlanIndex()}">做对应题</button>
+      <button type="button" data-open-practice="${getTodayPlanIndex()}">做 25 道命题章节题</button>
     </div>
     <p class="task-save-note">点击完成后会自动保存。</p>
   `);
@@ -4033,6 +4795,33 @@ function openStudyTask(dayIndex, taskIndex) {
     <p class="task-save-note">完成状态和答题选择会即时保存。</p>
   `);
   bindTaskDialogActions();
+}
+
+function openKnowledgeGuide(index) {
+  const guide = knowledgeGuides[index];
+  const practiceDay = [0, 3, 4, 5, 6, 8][index] ?? 0;
+  showTaskDialog(`
+    <span class="eyebrow">CHAPTER GUIDE · ${String(index + 1).padStart(2, "0")}</span>
+    <h2 id="taskDialogTitle">${guide.title}</h2>
+    <p class="task-dialog-lead">${guide.intro}</p>
+    ${guide.sections.map(([title, items]) => `
+      <div class="task-sheet">
+        <h3>${title}</h3>
+        <ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>
+      </div>
+    `).join("")}
+    <div class="guide-action">
+      <strong>看完怎么练？</strong>
+      <p>${guide.actions}</p>
+    </div>
+    <div class="task-dialog-actions">
+      <button class="task-primary" type="button" data-open-practice="${practiceDay}">做本章对应题</button>
+      <button type="button" data-close-task>关闭手册</button>
+    </div>
+  `);
+  bindTaskDialogActions();
+  const close = document.querySelector("#taskDialogContent [data-close-task]");
+  if (close) close.addEventListener("click", closeTaskDialog);
 }
 
 function bindTaskDialogActions() {
@@ -4142,6 +4931,12 @@ function renderDiagnostic() {
     });
   });
   document.getElementById("diagnosticCheck").addEventListener("click", () => {
+    const chosen = state.diagnostic.selections[diagnosticIndex];
+    if (chosen !== question.answer) {
+      addQuestionMistake(question, chosen, "命题诊断", null, true);
+    } else {
+      clearQuestionMistake(question, "命题诊断");
+    }
     state.diagnostic.checked[diagnosticIndex] = true;
     saveState();
     if (Object.keys(state.diagnostic.checked).length === diagnosticQuestions.length) {
@@ -4331,8 +5126,16 @@ function checkAnswer() {
   state.drill.answers[currentQuestion] = selectedAnswer;
   delete state.drill.drafts[currentQuestion];
   state.drill.current = currentQuestion;
+  const mistakeSource = drillFilter ? drillFilter.label : "综合题库";
   if (selectedAnswer !== questions[currentQuestion].answer) {
-    addMistake(`快检第 ${currentQuestion + 1} 题（${questions[currentQuestion].topic}）：${questions[currentQuestion].explain}`, true);
+    addQuestionMistake(
+      questions[currentQuestion],
+      selectedAnswer,
+      mistakeSource,
+      currentQuestion
+    );
+  } else {
+    clearQuestionMistake(questions[currentQuestion], mistakeSource);
   }
   saveState();
   renderDrill();
@@ -4426,6 +5229,51 @@ function addMistake(text, fromDrill = false) {
   renderMistakes();
 }
 
+function addQuestionMistake(question, selectedAnswer, source, drillIndex = null, diagnostic = false) {
+  const existing = state.mistakes.find(
+    (mistake) =>
+      mistake.kind === "question" &&
+      mistake.question === question.q &&
+      mistake.source === source
+  );
+  const entry = {
+    id: existing?.id || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`),
+    kind: "question",
+    topic: diagnostic ? "命题诊断" : question.topic,
+    source,
+    question: question.q,
+    selectedAnswer: question.options[selectedAnswer],
+    correctAnswer: question.options[question.answer],
+    explanation: question.explain,
+    drillIndex,
+    diagnostic,
+    createdAt: new Date().toLocaleString("zh-CN", { hour12: false })
+  };
+  if (existing) {
+    Object.assign(existing, entry);
+  } else {
+    state.mistakes.unshift(entry);
+  }
+  saveState();
+  renderMistakes();
+}
+
+function clearQuestionMistake(question, source) {
+  const before = state.mistakes.length;
+  state.mistakes = state.mistakes.filter(
+    (mistake) =>
+      !(
+        mistake.kind === "question" &&
+        mistake.question === question.q &&
+        (!source || mistake.source === source)
+      )
+  );
+  if (state.mistakes.length !== before) {
+    saveState();
+    renderMistakes();
+  }
+}
+
 function renderMistakes() {
   const list = document.getElementById("mistakeList");
   document.getElementById("mistakeCount").textContent = `${state.mistakes.length} 条待复盘`;
@@ -4438,18 +5286,70 @@ function renderMistakes() {
     `;
     return;
   }
-  list.innerHTML = state.mistakes.map((mistake) => `
-    <article class="mistake-item">
-      <span>${mistake.topic}</span>
-      <p>${escapeHtml(mistake.text)}<small>${mistake.createdAt}</small></p>
-      <button type="button" data-remove-mistake="${mistake.id}" aria-label="删除这条错题">×</button>
-    </article>
-  `).join("");
+  list.innerHTML = state.mistakes.map((mistake) => {
+    if (mistake.kind === "question") {
+      return `
+        <article class="mistake-item question-mistake">
+          <div class="mistake-head">
+            <span>${escapeHtml(mistake.topic)}</span>
+            <small>${escapeHtml(mistake.source || "章节练习")} · ${escapeHtml(mistake.createdAt)}</small>
+          </div>
+          <div class="mistake-content">
+            <h3>${escapeHtml(mistake.question)}</h3>
+            <div class="mistake-compare">
+              <p class="wrong-answer"><b>你的答案</b>${escapeHtml(mistake.selectedAnswer)}</p>
+              <p class="right-answer"><b>正确答案</b>${escapeHtml(mistake.correctAnswer)}</p>
+            </div>
+            <p class="mistake-explain"><b>解析</b>${escapeHtml(mistake.explanation)}</p>
+            <div class="mistake-actions">
+              <button type="button" data-retry-mistake="${mistake.id}">重做这题</button>
+              <button type="button" data-remove-mistake="${mistake.id}">已掌握，移除</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+    return `
+      <article class="mistake-item">
+        <div class="mistake-head">
+          <span>${escapeHtml(mistake.topic)}</span>
+          <small>${escapeHtml(mistake.createdAt)}</small>
+        </div>
+        <div class="mistake-content">
+          <p>${escapeHtml(mistake.text)}</p>
+          <div class="mistake-actions">
+            <button type="button" data-remove-mistake="${mistake.id}">已掌握，移除</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
   list.querySelectorAll("[data-remove-mistake]").forEach((button) => {
     button.addEventListener("click", () => {
       state.mistakes = state.mistakes.filter((item) => item.id !== button.dataset.removeMistake);
       saveState();
       renderMistakes();
+    });
+  });
+  list.querySelectorAll("[data-retry-mistake]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const mistake = state.mistakes.find((item) => item.id === button.dataset.retryMistake);
+      if (!mistake) return;
+      closeTaskDialog();
+      if (mistake.diagnostic) {
+        diagnosticIndex = diagnosticQuestions.findIndex((question) => question.q === mistake.question);
+        if (diagnosticIndex >= 0) renderDiagnostic();
+        return;
+      }
+      drillFilter = null;
+      currentQuestion = Number.isInteger(mistake.drillIndex)
+        ? mistake.drillIndex
+        : questions.findIndex((question) => question.q === mistake.question);
+      if (currentQuestion < 0) currentQuestion = 0;
+      state.drill.current = currentQuestion;
+      saveState();
+      renderDrill();
+      document.getElementById("practice").scrollIntoView({ behavior: "smooth" });
     });
   });
 }
@@ -4507,6 +5407,12 @@ function bindInteractions() {
     renderDrill();
   });
   document.getElementById("formulaSearch").addEventListener("input", (event) => renderFormulas(event.target.value));
+
+  document.querySelectorAll("[data-guide]").forEach((button) => {
+    button.addEventListener("click", () => {
+      openKnowledgeGuide(Number(button.dataset.guide));
+    });
+  });
 
   document.getElementById("mistakeForm").addEventListener("submit", (event) => {
     event.preventDefault();
